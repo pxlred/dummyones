@@ -262,6 +262,57 @@ items.append(item(
         pane("auvalys", vm, "Auvalys", [(v_lines[0], v_lines[-1])], names, regex=r'android:name="com\.auvalys\.music\.Launcher'),
     ]))
 
+# 11. Playback error card ---------------------------------------------------------------
+f = ML + "ui/player/PlaybackError.kt"
+pe_403 = find("metrolist", f, 'it.contains("403"')
+pe_job = find("metrolist", f, 'it.contains("job"')
+pe_sum = find("metrolist", f, "val causeSummary")
+pe_code = find("metrolist", f, 'text = "Code: $errorCodeName')
+pe_cause = find("metrolist", f, "text = causeSummary")
+pe_rep = find("metrolist", f, 'appendLine("Metrolist Playback Error Report")')
+pe_link = find("metrolist", f, 'appendLine("Link: ')
+ar_rep = find("auralys", f, 'appendLine("Auralys Playback Error Report")')
+ar_link = find("auralys", f, '"Link: ')
+hg = AV + "hg6.java"
+hg_code = find("auvalys", hg, 'vf6Var.X + ")"')
+hg_name = find("auvalys", hg, "getSimpleName()", hg_code)
+o = AV + "o32.java"
+o_kw = find("auvalys", o, 'rp8.R(lowerCase, "403"')
+o_link = find("auvalys", o, "R.string.playback_device_file", o_kw)
+o_rep = find("auvalys", o, '"Auvalys playback report')
+o_mono = find("auvalys", o, "o33 o33Var2 = aw2.Z;")
+o_code = find("auvalys", o, "R.string.core_error_code", o_mono)
+o_chain = find("auvalys", o, '" → "', o_code)
+o_small = find("auvalys", o, "hk8.h(10)", o_chain)
+pe_marks = ['" → "', "simpleName", "getSimpleName()", "drop(1)", "i81.F0(list, 1)", '"Code: ', "core_error_code",
+            "FontFamily.Monospace", "aw2.Z", "11.sp", "hk8.h(11)", "10.sp", "hk8.h(10)", "0.7f", "maxLines = 1",
+            '"403"', '"job"', '"cancel"', "music.youtube.com/watch?v=", "Device file (no link)", "playback_device_file",
+            "Playback Error Report", "playback report"]
+items.append(item(
+    "code-playback-error", "11 · Playback error card", "11 · Kartu error pemutaran",
+    "Metrolist's error card under the player: the error code as <code>Code: NAME (number)</code> in 11 sp monospace, then the chain of exception "
+    "class names joined with <code>“ → ”</code> in 10 sp monospace, one line, both at 70% opacity, then Retry and Copy. The same keywords "
+    "(<code>403</code>, <code>job</code> + <code>cancel</code>) pick the hint text. DAPZ.DEV's Auralys edit gave local songs a “device file” link "
+    "in the copied report, and Auvalys has that same branch. Auvalys's class names are obfuscated, which is why its card shows <code>hk2 → qv5</code>. "
+    "In Auvalys <code>aw2.Z</code> is <code>FontFamily.Monospace</code> (defpackage/aw2.java:8), <code>hk8.h(n)</code> is <code>n.sp</code> "
+    "and <code>p81.c(color, 0.7f)</code> sets 70% opacity.",
+    "Kartu error Metrolist di bawah pemutar: kode error sebagai <code>Code: NAMA (angka)</code> dengan monospace 11 sp, lalu rantai nama kelas "
+    "exception yang digabung dengan <code>“ → ”</code> dengan monospace 10 sp, satu baris, keduanya dengan opasitas 70%, lalu Retry dan Copy. "
+    "Kata kunci yang sama (<code>403</code>, <code>job</code> + <code>cancel</code>) memilih teks petunjuk. Editan DAPZ.DEV di Auralys memberi lagu lokal "
+    "tautan “device file” di laporan yang disalin, dan Auvalys punya cabang yang sama. Nama kelas Auvalys diobfuscate, karena itu kartunya "
+    "menampilkan <code>hk2 → qv5</code>. "
+    "Di Auvalys <code>aw2.Z</code> adalah <code>FontFamily.Monospace</code> (defpackage/aw2.java:8), <code>hk8.h(n)</code> adalah <code>n.sp</code>, "
+    "dan <code>p81.c(warna, 0.7f)</code> mengatur opasitas 70%.",
+    [
+        pane("metrolist", f, "Metrolist", [(pe_403, pe_403), (pe_job, pe_job), (pe_sum, pe_sum + 7), (pe_code, pe_code + 6), (pe_cause, pe_cause + 9),
+                                          (pe_rep, pe_rep), (pe_link, pe_link)], pe_marks,
+             regex=r'"403"|"job"|causeSummary|remember\(causes\) \{$|^\s+causes$|drop\(1\)|joinToString\(" → "\)|simpleName|Code: |FontFamily\.Monospace|fontSize|alpha = 0\.7f|maxLines = 1|Error Report|Link: '),
+        pane("auralys", f, "Auralys (DAPZ.DEV edit)", [(ar_rep, ar_rep), (ar_link, ar_link)], pe_marks),
+        pane("auvalys", hg, "Auvalys", [(hg_code, hg_code), (hg_name, hg_name)], pe_marks),
+        pane("auvalys", o, "Auvalys", [(o_kw, o_kw), (o_link, o_link), (o_rep, o_rep), (o_mono, o_mono), (o_code, o_code),
+                                       (o_chain, o_chain), (o_small, o_small)], pe_marks),
+    ]))
+
 block = "\n".join(items)
 path = os.path.join(REPO, "index.html")
 page = open(path, encoding="utf-8").read()
