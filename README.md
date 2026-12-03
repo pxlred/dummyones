@@ -2,9 +2,9 @@
 
 **Page:** https://pxlred.github.io/dummyones/ (English / Bahasa Indonesia)
 
-> **Made with AI assistance.** This analysis was carried out with the help of Claude, an AI model made by Anthropic, at the request of the repository owner. AI can make mistakes: every finding links to the data and scripts in this repository so you can check it. Not legal advice.
+> **Made with AI assistance.** This analysis was made by keikosama ([github.com/realidkroo](https://github.com/realidkroo)) with the help of Claude, an AI model made by Anthropic. AI can make mistakes: every finding links to the data and scripts in this repository so you can check it. Not legal advice.
 >
-> **Dibuat dengan bantuan AI.** Analisis ini dikerjakan dengan bantuan Claude, model AI buatan Anthropic, atas permintaan pemilik repositori. AI bisa keliru: setiap temuan ditautkan ke data dan skrip di repositori ini agar bisa diperiksa. Bukan nasihat hukum.
+> **Dibuat dengan bantuan AI.** Analisis ini dibuat oleh keikosama ([github.com/realidkroo](https://github.com/realidkroo)) dengan bantuan Claude, model AI buatan Anthropic. AI bisa keliru: setiap temuan ditautkan ke data dan skrip di repositori ini agar bisa diperiksa. Bukan nasihat hukum.
 
 ## Summary
 
@@ -59,6 +59,8 @@ The APKs are in `apk/` and their decompiled code in `decompiled/`. If you use yo
 - **Auvalys / Auralys developer:** publishing the complete source of every distributed version under GPL-3.0, with Metrolist credited, resolves this. Corrections are welcome via issues.
 - **Auvalys users:** consider open alternatives, in this order: 1. [Metrolist](https://github.com/MetrolistGroup/Metrolist), 2. [BitChord](https://github.com/kushagrasinghx/BitChord), 3. the official [YouTube Music](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) app.
 
-## Corrections
+## Contact and corrections / Kontak dan koreksi
 
-If a finding is wrong, or the developer publishes the source code, please open an issue.
+Analysis by **keikosama** · Discord: [keikosama](https://discord.com/users/916304354070388736) · GitHub: [realidkroo](https://github.com/realidkroo)
+
+If a finding is wrong, or the developer publishes the source code, contact keikosama on Discord or open an issue.

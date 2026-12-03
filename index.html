@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auvalys GPL Analysis</title>
-<meta name="description" content="Is Auvalys really 'not from any base'? A source-level comparison of Auvalys, Auralys and Metrolist (GPL-3.0). Analysis prepared with the help of Claude (AI).">
+<meta name="description" content="Is Auvalys really 'not from any base'? A source-level comparison of Auvalys, Auralys and Metrolist (GPL-3.0). Analysis by keikosama, prepared with the help of Claude (AI).">
 <style>
 :root{
   --bg:#fbfaf8; --surface:#ffffff; --surface-2:#f3f1ed; --text:#1d1b19; --muted:#5f5a54; --border:#e2ddd6;
@@ -187,9 +187,9 @@ mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 <!-- ============================================================ AI DISCLAIMER -->
 <div class="note info" role="note">
   <div class="t-en"><strong class="h">Made with AI assistance</strong>
-  This analysis was carried out with the help of <b>Claude</b>, an AI model made by Anthropic. Claude decompiled the APKs, compared them with the public source code and git history, and drafted this page at the request of the repository owner. AI can make mistakes, so every finding below links to the data and scripts in this repository so you can check it yourself. This page is a technical analysis, <b>not legal advice</b>.</div>
+  This analysis was made by <b>keikosama</b> (<a href="https://github.com/realidkroo">github.com/realidkroo</a>) with the help of <b>Claude</b>, an AI model made by Anthropic. Claude decompiled the APKs, compared them with the public source code and git history, and drafted this page. AI can make mistakes, so every finding below links to the data and scripts in this repository so you can check it yourself. This page is a technical analysis, <b>not legal advice</b>.</div>
   <div class="t-id"><strong class="h">Dibuat dengan bantuan AI</strong>
-  Analisis ini dikerjakan dengan bantuan <b>Claude</b>, model AI buatan Anthropic. Claude mendekompilasi APK, membandingkannya dengan kode sumber publik dan riwayat git, lalu menyusun halaman ini atas permintaan pemilik repositori. AI bisa keliru, jadi setiap temuan di bawah ditautkan ke data dan skrip di repositori ini agar bisa Anda periksa sendiri. Halaman ini adalah analisis teknis, <b>bukan nasihat hukum</b>.</div>
+  Analisis ini dibuat oleh <b>keikosama</b> (<a href="https://github.com/realidkroo">github.com/realidkroo</a>) dengan bantuan <b>Claude</b>, model AI buatan Anthropic. Claude mendekompilasi APK, membandingkannya dengan kode sumber publik dan riwayat git, lalu menyusun halaman ini. AI bisa keliru, jadi setiap temuan di bawah ditautkan ke data dan skrip di repositori ini agar bisa Anda periksa sendiri. Halaman ini adalah analisis teknis, <b>bukan nasihat hukum</b>.</div>
 </div>
 
 <!-- ============================================================ HERO -->
@@ -197,6 +197,7 @@ mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <div class="eyebrow"><span class="t-en">GPL-3.0 compliance analysis</span><span class="t-id">Analisis kepatuhan GPL-3.0</span></div>
   <h1><span class="t-en">Is Auvalys really “not from any base”?</span><span class="t-id">Benarkah Auvalys “ga dari base manapun”?</span></h1>
   <p class="lede"><span class="t-en">A source-level comparison of the Auvalys 5.0.0 app with its predecessor Auralys and with Metrolist, the GPL-3.0 YouTube Music client that Auralys was forked from.</span><span class="t-id">Perbandingan tingkat kode antara aplikasi Auvalys 5.0.0, pendahulunya Auralys, dan Metrolist, klien YouTube Music berlisensi GPL-3.0 yang menjadi asal fork Auralys.</span></p>
+  <p class="muted" style="margin:-8px 0 18px;font-size:15px"><span class="t-en">By <b>keikosama</b> · Discord: <a href="https://discord.com/users/916304354070388736">keikosama</a> · GitHub: <a href="https://github.com/realidkroo">github.com/realidkroo</a></span><span class="t-id">Oleh <b>keikosama</b> · Discord: <a href="https://discord.com/users/916304354070388736">keikosama</a> · GitHub: <a href="https://github.com/realidkroo">github.com/realidkroo</a></span></p>
   <div class="verdict">
     <div class="t-en"><b>Bottom line:</b> Auvalys is not “from no base”. It carries code-level details from Auralys, which its own developer published as a fork “based on Metrolist (GPL-3.0)”. Metrolist-specific design and code reach Auvalys through Auralys, yet Auvalys is distributed as <i>“closed-source software by DAPZ.DEV”</i> with no source code.</div>
     <div class="t-id"><b>Kesimpulan:</b> Auvalys bukan “tidak dari base manapun”. Auvalys membawa detail tingkat kode dari Auralys, yang oleh pengembangnya sendiri dipublikasikan sebagai fork “based on Metrolist (GPL-3.0)”. Desain dan kode khas Metrolist sampai ke Auvalys lewat Auralys, tetapi Auvalys didistribusikan sebagai <i>“closed-source software by DAPZ.DEV”</i> tanpa kode sumber.</div>
@@ -708,19 +709,19 @@ mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <li><span class="t-en">InnerTubeX commit cited</span><span class="t-id">Commit InnerTubeX yang dikutip</span>: <a href="https://github.com/MetrolistGroup/innertubex/commit/d36e583f47f7c112ced92515cf21e0ee27116521">d36e583</a></li>
     <li><span class="t-en">GNU General Public License v3.0</span><span class="t-id">GNU General Public License v3.0</span> · <a href="https://www.gnu.org/licenses/gpl-3.0.html">gnu.org/licenses/gpl-3.0.html</a></li>
     <li>jadx · <a href="https://github.com/skylot/jadx">github.com/skylot/jadx</a> · AutoEq · <a href="https://github.com/jaakkopasanen/AutoEq">github.com/jaakkopasanen/AutoEq</a></li>
-    <li><span class="t-en">The developer's claims: screenshots of the public “INFO DAPZ DEV” channel, supplied by the repository owner (<a href="https://github.com/pxlred/dummyones/tree/main/evidence/claims/">evidence/claims</a>). The analyzed APKs were also supplied by the repository owner; their hashes are listed above.</span><span class="t-id">Klaim pengembang: tangkapan layar saluran publik “INFO DAPZ DEV”, diberikan oleh pemilik repositori (<a href="https://github.com/pxlred/dummyones/tree/main/evidence/claims/">evidence/claims</a>). APK yang dianalisis juga diberikan oleh pemilik repositori; hash-nya tercantum di atas.</span></li>
+    <li><span class="t-en">The developer's claims: screenshots of the public “INFO DAPZ DEV” channel, supplied by keikosama (<a href="https://github.com/pxlred/dummyones/tree/main/evidence/claims/">evidence/claims</a>). The analyzed APKs were also supplied by keikosama; their hashes are listed above.</span><span class="t-id">Klaim pengembang: tangkapan layar saluran publik “INFO DAPZ DEV”, diberikan oleh keikosama (<a href="https://github.com/pxlred/dummyones/tree/main/evidence/claims/">evidence/claims</a>). APK yang dianalisis juga diberikan oleh keikosama; hash-nya tercantum di atas.</span></li>
   </ul>
   <div class="note info" style="margin-top:16px">
-    <div class="t-en"><strong class="h">Corrections and right of reply</strong>If any finding here is wrong, or if the developer publishes the source, please open an issue on this repository and the page will be updated.</div>
-    <div class="t-id"><strong class="h">Koreksi dan hak jawab</strong>Jika ada temuan yang keliru, atau jika pengembang mempublikasikan kode sumbernya, silakan buka issue di repositori ini dan halaman akan diperbarui.</div>
+    <div class="t-en"><strong class="h">Contact, corrections and right of reply</strong>If any finding here is wrong, or if the developer publishes the source, contact keikosama on Discord (<a href="https://discord.com/users/916304354070388736">keikosama</a>) or open an issue on <a href="https://github.com/pxlred/dummyones/issues">this repository</a>, and the page will be updated.</div>
+    <div class="t-id"><strong class="h">Kontak, koreksi, dan hak jawab</strong>Jika ada temuan yang keliru, atau jika pengembang mempublikasikan kode sumbernya, hubungi keikosama di Discord (<a href="https://discord.com/users/916304354070388736">keikosama</a>) atau buka issue di <a href="https://github.com/pxlred/dummyones/issues">repositori ini</a>, dan halaman akan diperbarui.</div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="t-en">Analysis prepared with the help of Claude (Anthropic AI) · Last updated 2026-12-03 · Content of this repository: GPL-3.0 (see LICENSE). Screenshots and quoted code belong to their respective authors and are reproduced as evidence.</div>
-    <div class="t-id">Analisis disusun dengan bantuan Claude (AI Anthropic) · Terakhir diperbarui 2026-12-03 · Isi repositori ini: GPL-3.0 (lihat LICENSE). Tangkapan layar dan kode yang dikutip adalah milik pembuatnya masing-masing dan ditampilkan sebagai bukti.</div>
+    <div class="t-en">Analysis by keikosama (<a href="https://github.com/realidkroo">github.com/realidkroo</a>) with the help of Claude (Anthropic AI) · Contact: <a href="https://discord.com/users/916304354070388736">keikosama</a> on Discord · Last updated 2026-12-03 · Content of this repository: GPL-3.0 (see LICENSE). Screenshots and quoted code belong to their respective authors and are reproduced as evidence.</div>
+    <div class="t-id">Analisis oleh keikosama (<a href="https://github.com/realidkroo">github.com/realidkroo</a>) dengan bantuan Claude (AI Anthropic) · Kontak: <a href="https://discord.com/users/916304354070388736">keikosama</a> di Discord · Terakhir diperbarui 2026-12-03 · Isi repositori ini: GPL-3.0 (lihat LICENSE). Tangkapan layar dan kode yang dikutip adalah milik pembuatnya masing-masing dan ditampilkan sebagai bukti.</div>
   </div>
 </footer>
 
