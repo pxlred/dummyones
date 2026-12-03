@@ -24,6 +24,14 @@ Pengembang Auvalys (DAPZ.DEV) menyatakan aplikasinya "ga dari base manapun". Kod
 - Karya Metrolist sampai ke Auvalys lewat Auralys: layar info lagu, daftar penyedia AI, ekspor CSV, klien visionOS, AutoEQ, 402 string kode, dan 24 terjemahan Indonesia buatan relawan Metrolist.
 - Auvalys didistribusikan sebagai "closed-source software by DAPZ.DEV" tanpa kode sumber, setelah issue Metrolist [#5149](https://github.com/MetrolistGroup/Metrolist/issues/5149) melaporkan masalah yang sama pada Auralys.
 
+## Privacy and security / Privasi dan keamanan
+
+Auvalys may take you to a Google sign-in page inside the app (and Spotify / Apple Music sign-ins). It reads the resulting session cookies, has its own server (`srv.auvalys.id`, address stored encrypted in the app) that receives backups, listening stats and a "taste" profile if you create an account, and installs its own updates without asking on Android 12+. Because it is closed source, nobody outside the developer can check what is done with that data. Details with file and line references: [`evidence/data/privacy_security_findings.md`](evidence/data/privacy_security_findings.md).
+
+## Credit the original creators / Cantumkan kredit pembuat asli
+
+GPL-3.0 requires the Auralys/Auvalys developer to publish the complete source of every distributed version and to credit Metrolist on every website, download page and in the app's About screen, with the license and a source link. Listing Metrolist's maintainers as Auralys "collaborators" (as the Auralys 4.1.0 About screen does) is not a credit to Metrolist.
+
 ## Repository layout
 
 | Path | Contents |
