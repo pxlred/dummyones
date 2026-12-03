@@ -1,0 +1,19 @@
+{
+  "auralys_source_files": {
+    "total": 997,
+    "identical": 277,
+    "modified": 218,
+    "modified_ge_0.90": 129,
+    "new": 502
+  },
+  "literals_min_length": 10,
+  "literals_metrolist_pre_v14_in_auvalys": 316,
+  "literals_metrolist_v14_via_auralys_in_auvalys": 86,
+  "literals_auralys_only_in_auvalys": 131,
+  "metrolist_indonesian_translations_in_auvalys": 24,
+  "ui_texts_identical_auralys_auvalys": {
+    "en": 22,
+    "id": 49
+  },
+  "ui_key_names_shared_auralys_auvalys": 102
+}

@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auvalys GPL Analysis</title>
+<meta name="description" content="Is Auvalys really 'not from any base'? A source-level comparison of Auvalys, Auralys and Metrolist (GPL-3.0). Analysis prepared with the help of Claude (AI).">
+<style>
+:root{
+  --bg:#fbfaf8; --surface:#ffffff; --surface-2:#f3f1ed; --text:#1d1b19; --muted:#5f5a54; --border:#e2ddd6;
+  --accent:#9a3412; --accent-soft:#fdeee6; --bad:#b42318; --bad-soft:#fdecea; --ok:#1f7a4d; --ok-soft:#e7f5ee;
+  --warn:#8a5a00; --warn-soft:#fff4d6; --info:#1d4ed8; --info-soft:#e8eefc; --code:#f5f3ef;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121110; --surface:#1b1a18; --surface-2:#242220; --text:#ede9e3; --muted:#a69f96; --border:#34312d;
+    --accent:#f0a27a; --accent-soft:#3a2219; --bad:#ff8a80; --bad-soft:#3b1d1a; --ok:#6fd3a0; --ok-soft:#16301f;
+    --warn:#f2c55c; --warn-soft:#352a12; --info:#8fb0ff; --info-soft:#1b2440; --code:#211f1c; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121110; --surface:#1b1a18; --surface-2:#242220; --text:#ede9e3; --muted:#a69f96; --border:#34312d;
+  --accent:#f0a27a; --accent-soft:#3a2219; --bad:#ff8a80; --bad-soft:#3b1d1a; --ok:#6fd3a0; --ok-soft:#16301f;
+  --warn:#f2c55c; --warn-soft:#352a12; --info:#8fb0ff; --info-soft:#1b2440; --code:#211f1c; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.l-en .t-id, body.l-id .t-en{display:none!important}
+a{color:var(--accent)} a:hover{text-decoration-thickness:2px}
+code,kbd,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+code{background:var(--code);padding:.1em .35em;border-radius:5px;border:1px solid var(--border);word-break:break-word}
+pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;line-height:1.45}
+pre code{background:none;border:0;padding:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.brand{font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-weight:500;color:var(--muted)}
+.spacer{flex:1}
+.lang{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;flex-shrink:0}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font-weight:600;font-size:14px;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+nav.toc{border-bottom:1px solid var(--border);background:var(--surface)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:4px 10px;border-radius:999px}
+nav.toc a:hover{background:var(--surface-2);color:var(--text)}
+main.wrap{padding-top:28px;padding-bottom:60px}
+section{margin:44px 0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
+h2{font-size:clamp(22px,3.4vw,28px);letter-spacing:-.015em;margin:0 0 6px}
+h3{font-size:18px;margin:26px 0 8px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 18px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.note{border-radius:var(--radius);padding:14px 18px;border:1px solid}
+.note.info{background:var(--info-soft);border-color:color-mix(in srgb,var(--info) 35%,transparent)}
+.note.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.note.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.note.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.note strong.h{display:block;margin-bottom:4px}
+.verdict{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:16px 20px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.stat b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:14px}
+.claim{position:relative;background:var(--surface);border:2px solid var(--bad);border-radius:18px;padding:22px 22px 18px;margin-top:16px}
+.claim .tag{position:absolute;top:-13px;left:18px;background:var(--bad);color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.claim blockquote{margin:0;font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.claim .q{color:var(--muted);font-size:15px;margin:0 0 10px}
+.claim .tr{color:var(--muted);font-size:16px;margin-top:6px}
+.claim-grid{display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:start}
+.claim-grid img{width:100%;border-radius:12px;border:1px solid var(--border)}
+@media (max-width:700px){.claim-grid{grid-template-columns:1fr}.claim-grid figure{max-width:260px}}
+ol.checks{list-style:none;padding:0;margin:14px 0 0;counter-reset:c}
+ol.checks li{counter-increment:c;position:relative;padding:12px 14px 12px 52px;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:8px 0}
+ol.checks li::before{content:"✕";position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center;font-weight:800;font-size:14px}
+ol.checks li b{display:block}
+.lineage{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:14px}
+.lineage .node{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.lineage .node b{display:block;font-size:18px}
+.lineage .node small{color:var(--muted);display:block}
+.lineage .arrow{display:grid;place-items:center;color:var(--muted);font-size:22px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:6px}
+.pill.gpl{background:var(--ok-soft);color:var(--ok)} .pill.closed{background:var(--bad-soft);color:var(--bad)} .pill.part{background:var(--warn-soft);color:var(--warn)}
+@media (max-width:760px){.lineage{grid-template-columns:1fr}.lineage .arrow{transform:rotate(90deg);height:24px}}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+.match{color:var(--ok);font-weight:700}
+.timeline{list-style:none;padding:0;margin:14px 0;border-left:2px solid var(--border)}
+.timeline li{position:relative;padding:0 0 18px 20px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
+.timeline li.hot::before{background:var(--bad);border-color:var(--bad)}
+.timeline time{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+.pairs{display:grid;gap:18px}
+.pair{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.pair-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.pair-head h3{margin:0;font-size:18px}
+.strength{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.strength.s{background:var(--bad-soft);color:var(--bad)} .strength.m{background:var(--warn-soft);color:var(--warn)} .strength.w{background:var(--surface-2);color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots figure{margin:0}
+@media (max-width:560px){.shots.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shots img{width:100%;height:auto;max-height:620px;object-fit:contain;background:#000;border-radius:10px;border:1px solid var(--border);display:block}
+.shots figcaption{font-size:13px;font-weight:700;margin-top:6px;display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.m{background:#c2185b} .dot.a{background:#2b4c7e}
+.pair p{margin:10px 0 0;font-size:15px}
+.muted{color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:14px}
+details{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+ul.tight li{margin:4px 0}
+.src li{margin:6px 0;word-break:break-word}
+</style>
+</head>
+<body class="l-en">
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Auvalys GPL Analysis <small class="t-en">· Metrolist → Auralys → Auvalys</small><small class="t-id">· Metrolist → Auralys → Auvalys</small></div>
+    <div class="spacer"></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#claim"><span class="t-en">The claim</span><span class="t-id">Klaim</span></a>
+    <a href="#timeline"><span class="t-en">Timeline</span><span class="t-id">Kronologi</span></a>
+    <a href="#lineage"><span class="t-en">Lineage</span><span class="t-id">Asal-usul</span></a>
+    <a href="#auralys"><span class="t-en">Metrolist → Auralys</span><span class="t-id">Metrolist → Auralys</span></a>
+    <a href="#carried"><span class="t-en">Auralys → Auvalys</span><span class="t-id">Auralys → Auvalys</span></a>
+    <a href="#metrolist"><span class="t-en">Metrolist in Auvalys</span><span class="t-id">Metrolist di Auvalys</span></a>
+    <a href="#screens"><span class="t-en">Screenshots</span><span class="t-id">Tangkapan layar</span></a>
+    <a href="#rebuilt"><span class="t-en">What was rebuilt</span><span class="t-id">Yang dibangun ulang</span></a>
+    <a href="#gpl"><span class="t-en">GPL</span><span class="t-id">GPL</span></a>
+    <a href="#method"><span class="t-en">Method</span><span class="t-id">Metode</span></a>
+    <a href="#sources"><span class="t-en">Sources</span><span class="t-id">Sumber</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================================================ AI DISCLAIMER -->
+<div class="note info" role="note">
+  <div class="t-en"><strong class="h">Made with AI assistance</strong>
+  This analysis was carried out with the help of <b>Claude</b>, an AI model made by Anthropic. Claude decompiled the APKs, compared them with the public source code and git history, and drafted this page at the request of the repository owner. AI can make mistakes, so every finding below links to the data and scripts in this repository so you can check it yourself. This page is a technical analysis, <b>not legal advice</b>.</div>
+  <div class="t-id"><strong class="h">Dibuat dengan bantuan AI</strong>
+  Analisis ini dikerjakan dengan bantuan <b>Claude</b>, model AI buatan Anthropic. Claude mendekompilasi APK, membandingkannya dengan kode sumber publik dan riwayat git, lalu menyusun halaman ini atas permintaan pemilik repositori. AI bisa keliru, jadi setiap temuan di bawah ditautkan ke data dan skrip di repositori ini agar bisa Anda periksa sendiri. Halaman ini adalah analisis teknis, <b>bukan nasihat hukum</b>.</div>
+</div>
+
+<!-- ============================================================ HERO -->
+<section style="margin-top:28px">
+  <div class="eyebrow"><span class="t-en">GPL-3.0 compliance analysis</span><span class="t-id">Analisis kepatuhan GPL-3.0</span></div>
+  <h1><span class="t-en">Is Auvalys really “not from any base”?</span><span class="t-id">Benarkah Auvalys “ga dari base manapun”?</span></h1>
+  <p class="lede"><span class="t-en">A source-level comparison of the Auvalys 5.0.0 app with its predecessor Auralys and with Metrolist, the GPL-3.0 YouTube Music client that Auralys was forked from.</span><span class="t-id">Perbandingan tingkat kode antara aplikasi Auvalys 5.0.0, pendahulunya Auralys, dan Metrolist, klien YouTube Music berlisensi GPL-3.0 yang menjadi asal fork Auralys.</span></p>
+  <div class="verdict">
+    <div class="t-en"><b>Bottom line:</b> Auvalys is not “from no base”. It carries code-level details from Auralys, which its own developer published as a fork “based on Metrolist (GPL-3.0)”. Metrolist-specific design and code reach Auvalys through Auralys, yet Auvalys is distributed as <i>“closed-source software by DAPZ.DEV”</i> with no source code.</div>
+    <div class="t-id"><b>Kesimpulan:</b> Auvalys bukan “tidak dari base manapun”. Auvalys membawa detail tingkat kode dari Auralys, yang oleh pengembangnya sendiri dipublikasikan sebagai fork “based on Metrolist (GPL-3.0)”. Desain dan kode khas Metrolist sampai ke Auvalys lewat Auralys, tetapi Auvalys didistribusikan sebagai <i>“closed-source software by DAPZ.DEV”</i> tanpa kode sumber.</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>495 / 997</b><span class="t-en">Auralys source files that are Metrolist files (277 identical + 218 modified)</span><span class="t-id">File kode Auralys yang merupakan file Metrolist (277 identik + 218 dimodifikasi)</span></div>
+    <div class="stat"><b>402</b><span class="t-en">string literals from Metrolist code found inside the Auvalys app</span><span class="t-id">string dari kode Metrolist yang ditemukan di dalam aplikasi Auvalys</span></div>
+    <div class="stat"><b>131</b><span class="t-en">string literals that exist only in Auralys code, found inside Auvalys</span><span class="t-id">string yang hanya ada di kode Auralys, ditemukan di dalam Auvalys</span></div>
+    <div class="stat"><b>24</b><span class="t-en">Indonesian translations by Metrolist volunteers, reused word for word under renamed keys</span><span class="t-id">terjemahan Indonesia buatan relawan Metrolist, dipakai ulang kata per kata dengan nama key yang diganti</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ THE CLAIM -->
+<section id="claim">
+  <div class="eyebrow"><span class="t-en">The main claim</span><span class="t-id">Klaim utama</span></div>
+  <h2><span class="t-en">“Rebuilt, not from any base”, tested against the code</span><span class="t-id">“Dibangun ulang, ga dari base manapun”, diuji dengan kode</span></h2>
+  <div class="claim">
+    <span class="tag"><span class="t-en">Developer's claim</span><span class="t-id">Klaim pengembang</span></span>
+    <div class="claim-grid">
+      <div>
+        <p class="q"><span class="t-en">Question on the INFO DAPZ DEV channel:</span><span class="t-id">Pertanyaan di saluran INFO DAPZ DEV:</span> “Bang apk mu fork metrolist kah? ,ada niatan di jadiin open source?”</p>
+        <blockquote>“auvalys? ngga, ga dari base manapun”</blockquote>
+        <div class="tr t-en">“Auvalys? No, it's not from any base.” Asked whether the app is a Metrolist fork and whether it will be open-sourced.</div>
+        <div class="tr t-id">Dijawab saat ditanya apakah aplikasinya fork Metrolist dan apakah akan dijadikan open source.</div>
+        <p class="muted" style="font-size:15px;margin-top:14px"><span class="t-en">In another reply on the same channel, asked whether playlists and downloads will be lost “if the app is renamed to Auvalys”, the developer answers that data restarts from zero but playlists “can probably still be migrated”. That treats Auvalys as the renamed Auralys.</span><span class="t-id">Di balasan lain di saluran yang sama, saat ditanya apakah playlist dan unduhan akan hilang “kalo apk nya diganti nama jadi auvalys”, pengembang menjawab data mulai dari 0 tetapi playlist “kemungkinan masih bisa di migrasi”. Artinya Auvalys diperlakukan sebagai Auralys yang ganti nama.</span></p>
+      </div>
+      <figure style="margin:0">
+        <a href="evidence/claims/claim-1_not-from-any-base.jpg"><img src="evidence/claims/claim-1_not-from-any-base.jpg" alt="Screenshot of the channel reply: auvalys? ngga, ga dari base manapun" loading="lazy"></a>
+        <figcaption class="muted" style="font-size:13px;margin-top:6px"><span class="t-en">Claim 1 · </span><span class="t-id">Klaim 1 · </span><a href="evidence/claims/claim-2_renamed-to-auvalys.jpg"><span class="t-en">Claim 2 (rename)</span><span class="t-id">Klaim 2 (ganti nama)</span></a></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3><span class="t-en">What the code shows instead</span><span class="t-id">Yang justru ditunjukkan oleh kode</span></h3>
+  <ol class="checks">
+    <li class="t-en"><b>The sync protocol still says “auralys”.</b> Auvalys encrypts sync data with the literal prefix <code>"auralys-sync-v1"</code> and accepts <code>auralys://sync</code> codes, exactly as in Auralys <code>SyncProtocol.kt</code>. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/02-sync-protocol.md">Excerpt</a></li>
+    <li class="t-id"><b>Protokol sinkronisasinya masih bertuliskan “auralys”.</b> Auvalys mengenkripsi data sinkronisasi dengan prefix <code>"auralys-sync-v1"</code> dan menerima kode <code>auralys://sync</code>, persis seperti <code>SyncProtocol.kt</code> milik Auralys. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/02-sync-protocol.md">Kutipan</a></li>
+    <li class="t-en"><b>The song-info sheet is Metrolist's, plus the Auralys edit.</b> Same rows, same order, same arbitrary icons (key for Itag, radio for Codec, contrast for Sample rate, copy for File size), plus the “Video mode” row that DAPZ.DEV added to Metrolist's file in Auralys. <a href="#song-info">Details</a></li>
+    <li class="t-id"><b>Lembar info lagu adalah milik Metrolist, ditambah editan Auralys.</b> Baris sama, urutan sama, ikon arbitrer sama (kunci untuk Itag, radio untuk Codec, kontras untuk Sample rate, salin untuk Ukuran file), ditambah baris “Video mode” yang ditambahkan DAPZ.DEV ke file Metrolist di Auralys. <a href="#song-info">Rincian</a></li>
+    <li class="t-en"><b>The six sound-style presets have the exact same numbers</b> as Auralys <code>SoundVibe.kt</code> (1.25 / 0.85 + reverb 1.0 / 1.4 / 0.94 + 0.45 lo-fi / 8D 0.35 / Concert 0.75). <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/03-sound-styles.md">Excerpt</a></li>
+    <li class="t-id"><b>Enam preset gaya suara memakai angka yang persis sama</b> dengan <code>SoundVibe.kt</code> milik Auralys (1.25 / 0.85 + reverb 1.0 / 1.4 / 0.94 + 0.45 lo-fi / 8D 0.35 / Concert 0.75). <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/03-sound-styles.md">Kutipan</a></li>
+    <li class="t-en"><b>All 20 launcher icon styles have the same names</b> as Auralys: Aurora, Bintang, Cair, Forest, Gema, Glass, Gold, Kopi, Lavender, Matcha, Mewah, Mono, Neon, Night, Ocean, Piringan, Ruby, Sakura, Senja, Static.</li>
+    <li class="t-id"><b>Ke-20 gaya ikon peluncur memakai nama yang sama</b> dengan Auralys: Aurora, Bintang, Cair, Forest, Gema, Glass, Gold, Kopi, Lavender, Matcha, Mewah, Mono, Neon, Night, Ocean, Piringan, Ruby, Sakura, Senja, Static.</li>
+    <li class="t-en"><b>The AI translation providers are Metrolist's list plus the Auralys addition</b>: Metrolist's 10 providers with identical endpoints, plus the “Google” entry DAPZ.DEV added in Auralys. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/04-ai-providers.md">Excerpt</a></li>
+    <li class="t-id"><b>Penyedia terjemahan AI adalah daftar Metrolist ditambah tambahan Auralys</b>: 10 penyedia Metrolist dengan endpoint identik, ditambah entri “Google” yang ditambahkan DAPZ.DEV di Auralys. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/04-ai-providers.md">Kutipan</a></li>
+    <li class="t-en"><b>Metrolist volunteers' Indonesian translations are inside, under renamed keys.</b> 24 texts match word for word, e.g. <code>eq_download_db</code> → <code>sound_eq_autoeq_download</code> “Unduh database AutoEQ (17 MB)”. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/translations_metrolist_id_in_auvalys.csv">Data</a></li>
+    <li class="t-id"><b>Terjemahan Indonesia buatan relawan Metrolist ada di dalamnya, dengan key yang diganti.</b> 24 teks sama persis, misalnya <code>eq_download_db</code> → <code>sound_eq_autoeq_download</code> “Unduh database AutoEQ (17 MB)”. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/translations_metrolist_id_in_auvalys.csv">Data</a></li>
+    <li class="t-en"><b>Hundreds of code strings carried over.</b> 402 string literals from Metrolist code and 131 that exist only in Auralys code are present in the Auvalys binary. <a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/data/">Data</a></li>
+    <li class="t-id"><b>Ratusan string kode terbawa.</b> 402 string dari kode Metrolist dan 131 string yang hanya ada di kode Auralys ditemukan di dalam binary Auvalys. <a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/data/">Data</a></li>
+  </ol>
+  <div class="note warn" style="margin-top:14px">
+    <div class="t-en"><strong class="h">What “rebuilt” actually means here</strong>The database layout, resource key names and package structure were redone, and the code is obfuscated. Renaming and restructuring code you started from is not building it “from no base”, and it does not remove the obligations of the GPL-3.0 code it came from. <a href="#rebuilt">See what was rebuilt</a>.</div>
+    <div class="t-id"><strong class="h">Arti “dibangun ulang” dalam kasus ini</strong>Struktur database, nama key resource, dan struktur paket memang diubah, dan kodenya diobfuscate. Mengganti nama dan menyusun ulang kode yang menjadi titik awal bukanlah membangun “dari nol”, dan tidak menghapus kewajiban dari kode GPL-3.0 asalnya. <a href="#rebuilt">Lihat apa yang dibangun ulang</a>.</div>
+  </div>
+</section>
+
+<!-- ============================================================ TIMELINE -->
+<section id="timeline">
+  <div class="eyebrow"><span class="t-en">Timeline</span><span class="t-id">Kronologi</span></div>
+  <h2><span class="t-en">From fork to “closed source”</span><span class="t-id">Dari fork menjadi “closed source”</span></h2>
+  <ul class="timeline">
+    <li><time>2026-01 → 2026-09</time><span class="t-en">Metrolist contributors add features that later appear in Auvalys: AutoEQ (2026-01-03), AI lyrics translation (2026-02-09), the song-info redesign (2026-03-01), CSV export (2026-03-06), loudness levels (2026-04-27), the visionOS client and “Stream client” row (2026-06-09), the Inception provider (2026-09-03).</span><span class="t-id">Kontributor Metrolist menambahkan fitur yang kelak muncul di Auvalys: AutoEQ (2026-01-03), terjemahan lirik AI (2026-02-09), desain ulang info lagu (2026-03-01), ekspor CSV (2026-03-06), level loudness (2026-04-27), klien visionOS dan baris “Stream client” (2026-06-09), penyedia Inception (2026-09-03).</span></li>
+    <li><time>2026-11-03</time><span class="t-en">Last pre-v14 Metrolist snapshot (<code>e6fea3b36</code>), the closest match to the Auralys source.</span><span class="t-id">Snapshot Metrolist pra-v14 terakhir (<code>e6fea3b36</code>), yang paling mirip dengan kode sumber Auralys.</span></li>
+    <li><time>2026-11-14</time><span class="t-en">Metrolist releases its v14 rewrite; the old Android app code leaves the main branch.</span><span class="t-id">Metrolist merilis versi v14 hasil penulisan ulang; kode aplikasi Android lama keluar dari branch utama.</span></li>
+    <li class="hot"><time>2026-11-21 · 11:20 UTC</time><span class="t-en">Metrolist issue <a href="https://github.com/MetrolistGroup/Metrolist/issues/5149">#5149</a> reports Auralys (<code>com.auralyst.app</code>) being shared on TikTok, WhatsApp and Telegram without source code or credit to Metrolist.</span><span class="t-id">Issue Metrolist <a href="https://github.com/MetrolistGroup/Metrolist/issues/5149">#5149</a> melaporkan Auralys (<code>com.auralyst.app</code>) disebarkan di TikTok, WhatsApp, dan Telegram tanpa kode sumber dan tanpa kredit ke Metrolist.</span></li>
+    <li class="hot"><time>2026-11-21 · ~16:22 UTC</time><span class="t-en">About five hours later, <a href="https://github.com/zouvaa040/Auralys">zouvaa040/Auralys</a> is created as a GitHub fork of Metrolist, with five DAPZ.DEV commits (23:23–23:35 WIB) and issues, discussions and wiki disabled. Only version 4.3.6 is published.</span><span class="t-id">Sekitar lima jam kemudian, <a href="https://github.com/zouvaa040/Auralys">zouvaa040/Auralys</a> dibuat sebagai fork GitHub dari Metrolist, berisi lima commit DAPZ.DEV (23:23–23:35 WIB) dengan fitur issues, discussions, dan wiki dimatikan. Hanya versi 4.3.6 yang dipublikasikan.</span></li>
+    <li class="hot"><time>2026-11-21 · 18:50 UTC</time><span class="t-en">A Metrolist maintainer confirms Auralys 4.3.6 “is a rebuilt Metrolist” whose code is still <code>com.metrolist.music</code>, and that the Windows installer ships GPL-3.0 InnerTubeX without source.</span><span class="t-id">Maintainer Metrolist memastikan Auralys 4.3.6 “is a rebuilt Metrolist” dengan kode yang masih <code>com.metrolist.music</code>, dan installer Windows-nya memuat InnerTubeX (GPL-3.0) tanpa kode sumber.</span></li>
+    <li><time>2026-11-22</time><span class="t-en">Issue #5149 is closed.</span><span class="t-id">Issue #5149 ditutup.</span></li>
+    <li class="hot"><time><span class="t-en">Afterwards</span><span class="t-id">Setelahnya</span></time><span class="t-en">The app returns as <b>Auvalys 5.0.0</b>: new name, new package (<code>com.auvalys.music</code>), new signing key, Metrolist names removed, and a bundled notice that reads <i>“Auvalys is closed-source software by DAPZ.DEV.”</i> On the developer's channel: “ga dari base manapun”.</span><span class="t-id">Aplikasi kembali sebagai <b>Auvalys 5.0.0</b>: nama baru, paket baru (<code>com.auvalys.music</code>), kunci tanda tangan baru, nama Metrolist dihapus, dan pemberitahuan bawaan berbunyi <i>“Auvalys is closed-source software by DAPZ.DEV.”</i> Di saluran pengembang: “ga dari base manapun”.</span></li>
+  </ul>
+</section>
+
+<!-- ============================================================ LINEAGE -->
+<section id="lineage">
+  <div class="eyebrow"><span class="t-en">Lineage</span><span class="t-id">Asal-usul</span></div>
+  <h2><span class="t-en">Three apps, one codebase line</span><span class="t-id">Tiga aplikasi, satu garis kode</span></h2>
+  <div class="lineage">
+    <div class="node"><b>Metrolist</b><small>MetrolistGroup · com.metrolist.music</small><span class="pill gpl">GPL-3.0 · <span class="t-en">open source</span><span class="t-id">open source</span></span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><b>Auralys</b><small>DAPZ.DEV · com.auralyst.app</small><span class="pill part"><span class="t-en">GPL fork · source only for 4.3.6</span><span class="t-id">fork GPL · sumber hanya 4.3.6</span></span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><b>Auvalys</b><small>DAPZ.DEV · com.auvalys.music</small><span class="pill closed"><span class="t-en">“closed-source” · no source</span><span class="t-id">“closed-source” · tanpa sumber</span></span></div>
+  </div>
+  <div class="tbl" style="margin-top:16px"><table>
+    <tr><th></th><th>Auralys 4.1.0</th><th>Auvalys 5.0.0</th></tr>
+    <tr><td><span class="t-en">Signing certificate</span><span class="t-id">Sertifikat tanda tangan</span></td><td><code>CN=DAPZ.DEV, OU=Auralys, O=Auralys, L=Indonesia, C=ID</code></td><td><code>CN=Auvalys, OU=Android, O=DAPZ.DEV, C=ID</code></td></tr>
+    <tr><td><span class="t-en">Developer contact in the app</span><span class="t-id">Kontak pengembang di aplikasi</span></td><td><code>t.me/ryuzinetshh</code>, <code>@dappxml29</code></td><td><code>t.me/ryuzinetshh</code></td></tr>
+    <tr><td><span class="t-en">Link schemes</span><span class="t-id">Skema tautan</span></td><td><code>auralys://</code></td><td><code>auvalys://</code>, <code>auralys://</code>, <code>zaneva://</code></td></tr>
+    <tr><td><span class="t-en">Code packages</span><span class="t-id">Paket kode</span></td><td><code>com.metrolist.music.*</code> <span class="t-en">(not obfuscated)</span><span class="t-id">(tidak diobfuscate)</span></td><td><span class="t-en">R8-obfuscated</span><span class="t-id">diobfuscate R8</span></td></tr>
+    <tr><td><span class="t-en">License notice</span><span class="t-id">Pemberitahuan lisensi</span></td><td><span class="t-en">none in the APK</span><span class="t-id">tidak ada di APK</span></td><td><i>“closed-source software by DAPZ.DEV”</i>, <span class="t-en">no Metrolist credit</span><span class="t-id">tanpa kredit Metrolist</span></td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ METROLIST -> AURALYS -->
+<section id="auralys">
+  <div class="eyebrow"><span class="t-en">Step 1</span><span class="t-id">Tahap 1</span></div>
+  <h2><span class="t-en">Auralys is Metrolist</span><span class="t-id">Auralys adalah Metrolist</span></h2>
+  <ul class="tight t-en">
+    <li>GitHub lists <a href="https://github.com/zouvaa040/Auralys">zouvaa040/Auralys</a> as a fork of MetrolistGroup/Metrolist, with the description <i>“Auralys - YouTube Music client for Android, based on Metrolist (GPL-3.0)”</i>. Its main commit <a href="https://github.com/zouvaa040/Auralys/commit/f40dbe1d45d6684793db14c5b73adcd52d6d844a"><code>f40dbe1d</code></a> says: <i>“Source of the Auralys Android app, a fork of Metrolist under GPL-3.0.”</i></li>
+    <li>The source is Metrolist's pre-v14 Android app: <code>rootProject.name = "Metrolist"</code>, <code>namespace = "com.metrolist.music"</code>, and a <code>METROLIST_APPLICATION_ID</code> build override.</li>
+    <li>Of 997 Kotlin/Java files, <b>277 are byte-identical</b> to Metrolist <code>e6fea3b36</code> and <b>218 are modified Metrolist files</b> (129 of them at least 90% identical). 502 are new: the developer's additions plus features back-ported from Metrolist v14. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/auralys_vs_metrolist_files.csv">Per-file data</a></li>
+    <li>The Auralys 4.1.0 APK is a find-and-replace rebrand: its classes are still <code>com.metrolist.music</code>, <code>com.metrolist.innertube</code>, <code>com.metrolist.shazamkit</code>, and so on; string keys like <code>listen_on_metrolist</code> now say “Listen on Auralys”; its update checker still calls Metrolist's GitHub releases. It contains no license file, and no source was ever published for 4.1.0.</li>
+    <li>Later DAPZ.DEV commits in the fork are titled “README: credit Metrolist only” and “Remove files left over from Metrolist”. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/auralys_dapz_commits.txt">Commit list</a></li>
+  </ul>
+  <ul class="tight t-id">
+    <li>GitHub mencatat <a href="https://github.com/zouvaa040/Auralys">zouvaa040/Auralys</a> sebagai fork dari MetrolistGroup/Metrolist, dengan deskripsi <i>“Auralys - YouTube Music client for Android, based on Metrolist (GPL-3.0)”</i>. Commit utamanya <a href="https://github.com/zouvaa040/Auralys/commit/f40dbe1d45d6684793db14c5b73adcd52d6d844a"><code>f40dbe1d</code></a> menyebut: <i>“Source of the Auralys Android app, a fork of Metrolist under GPL-3.0.”</i></li>
+    <li>Kode sumbernya adalah aplikasi Android Metrolist pra-v14: <code>rootProject.name = "Metrolist"</code>, <code>namespace = "com.metrolist.music"</code>, dan override build <code>METROLIST_APPLICATION_ID</code>.</li>
+    <li>Dari 997 file Kotlin/Java, <b>277 identik byte per byte</b> dengan Metrolist <code>e6fea3b36</code> dan <b>218 adalah file Metrolist yang dimodifikasi</b> (129 di antaranya minimal 90% sama). 502 file baru: tambahan pengembang dan fitur yang di-backport dari Metrolist v14. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/auralys_vs_metrolist_files.csv">Data per file</a></li>
+    <li>APK Auralys 4.1.0 adalah rebrand cari-dan-ganti: kelasnya masih <code>com.metrolist.music</code>, <code>com.metrolist.innertube</code>, <code>com.metrolist.shazamkit</code>, dan seterusnya; key string seperti <code>listen_on_metrolist</code> kini berbunyi “Listen on Auralys”; pengecek pembaruannya masih memanggil rilis GitHub Metrolist. Tidak ada file lisensi, dan kode sumber 4.1.0 tidak pernah dipublikasikan.</li>
+    <li>Commit DAPZ.DEV berikutnya di fork tersebut berjudul “README: credit Metrolist only” dan “Remove files left over from Metrolist”. <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/auralys_dapz_commits.txt">Daftar commit</a></li>
+  </ul>
+</section>
+
+<!-- ============================================================ AURALYS -> AUVALYS -->
+<section id="carried">
+  <div class="eyebrow"><span class="t-en">Step 2</span><span class="t-id">Tahap 2</span></div>
+  <h2><span class="t-en">What Auvalys carried over from Auralys</span><span class="t-id">Yang dibawa Auvalys dari Auralys</span></h2>
+  <p class="muted"><span class="t-en">These items exist in the published Auralys source and reappear inside the Auvalys binary. A rebuild from no base would not reproduce them.</span><span class="t-id">Hal-hal ini ada di kode sumber Auralys yang dipublikasikan dan muncul lagi di dalam binary Auvalys. Pembangunan ulang dari nol tidak akan menghasilkan hal yang sama.</span></p>
+  <div class="tbl"><table>
+    <tr><th><span class="t-en">Item</span><span class="t-id">Item</span></th><th>Auralys</th><th>Auvalys 5.0.0</th></tr>
+    <tr><td><span class="t-en">Sync protocol</span><span class="t-id">Protokol sinkronisasi</span></td><td><code>SyncProtocol.kt:80</code> <code>"auralys-sync-v1"</code></td><td><code>vv8.java:38</code> <code>"auralys-sync-v1"</code>, <code>lu8.java:14</code> <code>"auralys://sync"</code></td></tr>
+    <tr><td><span class="t-en">Song-info “Video mode” row (play icon)</span><span class="t-id">Baris “Video mode” di info lagu (ikon play)</span></td><td><code>ShowMediaInfo.kt</code> <span class="t-en">(DAPZ.DEV edit)</span><span class="t-id">(editan DAPZ.DEV)</span></td><td><code>gh4.java:151</code></td></tr>
+    <tr><td><span class="t-en">Sound styles, 6 presets</span><span class="t-id">Gaya suara, 6 preset</span></td><td><code>SoundVibe.kt:15-21</code></td><td><code>yd8.java:21-23</code>, <span class="t-en">identical values</span><span class="t-id">nilai identik</span></td></tr>
+    <tr><td><span class="t-en">Launcher icon styles</span><span class="t-id">Gaya ikon peluncur</span></td><td><span class="t-en">20 names</span><span class="t-id">20 nama</span></td><td><span class="t-en">same 20 names</span><span class="t-id">20 nama yang sama</span></td></tr>
+    <tr><td><span class="t-en">AI providers</span><span class="t-id">Penyedia AI</span></td><td><span class="t-en">Metrolist's 10 + “Google”</span><span class="t-id">10 milik Metrolist + “Google”</span></td><td><span class="t-en">same 11</span><span class="t-id">11 yang sama</span></td></tr>
+    <tr><td><span class="t-en">Indonesian search presets</span><span class="t-id">Preset pencarian Indonesia</span></td><td><code>SearchDiscovery.kt</code></td><td>“dangdut terbaru”, “koplo terbaru”, “lagu galau”, “musik tidur”…</td></tr>
+    <tr><td><span class="t-en">Font picker labels</span><span class="t-id">Label pemilih font</span></td><td><code>AppFont.kt</code></td><td>“Inter, the closest open font to San Francisco”, “Your phone's own font”…</td></tr>
+    <tr><td><span class="t-en">Screen texts</span><span class="t-id">Teks layar</span></td><td>“Use equalizer”, “Fine tune by frequency”, “Save as preset”, “Sync again”, “Top songs”</td><td><span class="t-en">same texts</span><span class="t-id">teks yang sama</span></td></tr>
+    <tr><td><span class="t-en">UI text overall</span><span class="t-id">Teks UI keseluruhan</span></td><td colspan="2"><span class="t-en">102 identical key names; 22 English and 49 Indonesian texts (25+ characters) identical.</span><span class="t-id">102 nama key identik; 22 teks Inggris dan 49 teks Indonesia (25+ karakter) identik.</span> <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/ui_text_auralys_in_auvalys.csv">Data</a></td></tr>
+    <tr><td><span class="t-en">Code strings</span><span class="t-id">String kode</span></td><td colspan="2"><span class="t-en">131 literals that exist only in Auralys code (not in Metrolist) are in Auvalys.</span><span class="t-id">131 string yang hanya ada di kode Auralys (tidak di Metrolist) ada di Auvalys.</span> <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/literals_dapz_auralys_only_in_auvalys.tsv">Data</a></td></tr>
+  </table></div>
+  <p class="muted" style="font-size:15px"><span class="t-en">Fairness note: several of these (sound styles, launcher names, search presets) were written by DAPZ.DEV, who may reuse their own work. They matter here because they prove Auvalys continues the Auralys codebase, and that codebase is a Metrolist derivative.</span><span class="t-id">Catatan keadilan: beberapa di antaranya (gaya suara, nama ikon, preset pencarian) ditulis oleh DAPZ.DEV, yang boleh memakai ulang karyanya sendiri. Hal ini penting karena membuktikan Auvalys melanjutkan basis kode Auralys, dan basis kode itu adalah turunan Metrolist.</span></p>
+</section>
+
+<!-- ============================================================ METROLIST IN AUVALYS -->
+<section id="metrolist">
+  <div class="eyebrow"><span class="t-en">Step 3</span><span class="t-id">Tahap 3</span></div>
+  <h2><span class="t-en">Metrolist's work inside Auvalys</span><span class="t-id">Karya Metrolist di dalam Auvalys</span></h2>
+
+  <h3 id="song-info"><span class="t-en">Song-info sheet (strongest evidence)</span><span class="t-id">Lembar info lagu (bukti terkuat)</span></h3>
+  <p><span class="t-en">Built by Metrolist contributors in three commits: the redesign with its icon list (<a href="https://github.com/MetrolistGroup/Metrolist/commit/03da12d2fa8eedde2768326ed2b59657830b08a1"><code>03da12d2f</code></a>, 2026-03-01), the loudness-level row (<a href="https://github.com/MetrolistGroup/Metrolist/commit/346c67e01d72d91f72dbc6a44c5b36497b24c5c1">#3358</a>, 2026-04-27) and the stream-client row (<a href="https://github.com/MetrolistGroup/Metrolist/commit/223d8eefad3bdd1e61e5ddf39ec09e6b065e7b8c">#3950</a>, 2026-06-09). Auvalys reproduces the sections, the row order, the icon choices and the value formats, plus the Auralys-only “Video mode” row.</span><span class="t-id">Dibuat oleh kontributor Metrolist dalam tiga commit: desain ulang beserta daftar ikonnya (<a href="https://github.com/MetrolistGroup/Metrolist/commit/03da12d2fa8eedde2768326ed2b59657830b08a1"><code>03da12d2f</code></a>, 2026-03-01), baris level loudness (<a href="https://github.com/MetrolistGroup/Metrolist/commit/346c67e01d72d91f72dbc6a44c5b36497b24c5c1">#3358</a>, 2026-04-27), dan baris stream client (<a href="https://github.com/MetrolistGroup/Metrolist/commit/223d8eefad3bdd1e61e5ddf39ec09e6b065e7b8c">#3950</a>, 2026-06-09). Auvalys meniru bagian-bagiannya, urutan baris, pilihan ikon, dan format nilai, ditambah baris “Video mode” yang hanya ada di Auralys.</span></p>
+  <div class="tbl"><table>
+    <tr><th><span class="t-en">Row</span><span class="t-id">Baris</span></th><th><span class="t-en">Metrolist icon</span><span class="t-id">Ikon Metrolist</span></th><th><span class="t-en">Auvalys icon</span><span class="t-id">Ikon Auvalys</span></th></tr>
+    <tr><td>Title</td><td>music_note</td><td>music <span class="match">✓</span></td></tr>
+    <tr><td>Artists</td><td>person</td><td>user <span class="match">✓</span></td></tr>
+    <tr><td>Media ID</td><td>bookmark</td><td>bookmark <span class="match">✓</span></td></tr>
+    <tr><td>Video mode</td><td><span class="t-en">— (added in Auralys: play)</span><span class="t-id">— (ditambahkan di Auralys: play)</span></td><td>play <span class="match">✓</span></td></tr>
+    <tr><td>Views · Likes · Dislikes</td><td>feed · thumb_up · thumb_down</td><td>views · thumb_up · thumb_down</td></tr>
+    <tr><td>Itag</td><td><b>key</b></td><td><b>key</b> <span class="match">✓</span></td></tr>
+    <tr><td>Stream client</td><td>play</td><td>play <span class="match">✓</span></td></tr>
+    <tr><td>MIME type</td><td><b>info</b></td><td><b>info</b> <span class="match">✓</span></td></tr>
+    <tr><td>Codec</td><td><b>radio</b></td><td><b>radio</b> <span class="match">✓</span></td></tr>
+    <tr><td>Bitrate</td><td>gradient</td><td>bitrate</td></tr>
+    <tr><td>Sample rate</td><td><b>contrast</b></td><td><b>contrast</b> <span class="match">✓</span></td></tr>
+    <tr><td>Loudness · Loudness level</td><td><span class="t-en">volume_up (same icon twice)</span><span class="t-id">volume_up (ikon sama dua kali)</span></td><td><span class="t-en">volume (same icon twice)</span><span class="t-id">volume (ikon sama dua kali)</span> <span class="match">✓</span></td></tr>
+    <tr><td>Volume</td><td>volume_mute</td><td>volume_down</td></tr>
+    <tr><td>File size</td><td><b>content_copy</b></td><td><b>copy</b> <span class="match">✓</span></td></tr>
+  </table></div>
+  <p class="muted" style="font-size:15px"><span class="t-en">Bold rows are arbitrary choices: nothing about a codec suggests a radio icon, and a copy icon for file size is unusual. Independent authors do not land on the same set. Both apps also show <b>Stream client: VISIONOS</b>, from the same visionOS client configuration (see below). <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/01-song-info.md">Code excerpts</a></span><span class="t-id">Baris tebal adalah pilihan arbitrer: tidak ada hubungan antara codec dan ikon radio, dan ikon salin untuk ukuran file itu tidak lazim. Pembuat yang bekerja sendiri-sendiri tidak akan berakhir pada kumpulan pilihan yang sama. Kedua aplikasi juga menampilkan <b>Stream client: VISIONOS</b>, dari konfigurasi klien visionOS yang sama (lihat di bawah). <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/01-song-info.md">Kutipan kode</a></span></p>
+
+  <h3><span class="t-en">More Metrolist material found in Auvalys</span><span class="t-id">Materi Metrolist lain yang ditemukan di Auvalys</span></h3>
+  <div class="tbl"><table>
+    <tr><th><span class="t-en">What</span><span class="t-id">Apa</span></th><th><span class="t-en">Match</span><span class="t-id">Kecocokan</span></th><th><span class="t-en">Metrolist origin</span><span class="t-id">Asal di Metrolist</span></th></tr>
+    <tr><td><span class="t-en">AI translation providers</span><span class="t-id">Penyedia terjemahan AI</span></td><td><span class="t-en">Same 10 providers and endpoints, incl. Gemini's OpenAI-compatible URL and Inception</span><span class="t-id">10 penyedia dan endpoint yang sama, termasuk URL Gemini kompatibel-OpenAI dan Inception</span> · <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/04-ai-providers.md">excerpt</a></td><td><a href="https://github.com/MetrolistGroup/Metrolist/commit/562fd748d91d7262a40055b24fbf5ef17e65c3d7"><code>562fd748d</code></a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/6f3b8b0029aab2acc77919a2ac3a6f39d9baecf6"><code>6f3b8b002</code></a></td></tr>
+    <tr><td><span class="t-en">Loudness presets</span><span class="t-id">Preset loudness</span></td><td>Aggressive −7 · Loud −11 · Balanced −14 · Quiet −19</td><td><a href="https://github.com/MetrolistGroup/Metrolist/commit/346c67e01d72d91f72dbc6a44c5b36497b24c5c1">#3358</a></td></tr>
+    <tr><td><span class="t-en">Playlist CSV export</span><span class="t-id">Ekspor CSV playlist</span></td><td><span class="t-en">Same header, column order, quoting and <code>"; "</code> artist separator</span><span class="t-id">Header, urutan kolom, tanda kutip, dan pemisah artis <code>"; "</code> yang sama</span> · <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/05-csv-export.md">excerpt</a></td><td><a href="https://github.com/MetrolistGroup/Metrolist/commit/e7890f1586c862daba24bee63a01d2c8f705cabd"><code>e7890f158</code></a></td></tr>
+    <tr><td>AutoEQ</td><td><span class="t-en">Same GitHub-tree method and the text “Download AutoEQ database (17 MB)”</span><span class="t-id">Metode GitHub-tree yang sama dan teks “Unduh database AutoEQ (17 MB)”</span> · <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/07-autoeq.md">excerpt</a></td><td><a href="https://github.com/MetrolistGroup/Metrolist/commit/c99c3e0659bb256d8eedd433adbef52e69a4550b"><code>c99c3e065</code></a></td></tr>
+    <tr><td><span class="t-en">visionOS YouTube client</span><span class="t-id">Klien YouTube visionOS</span></td><td><span class="t-en">Field-for-field identical (<code>RealityDevice17,1</code>, <code>26.5.23O471</code>, version 1.02)</span><span class="t-id">Identik per field (<code>RealityDevice17,1</code>, <code>26.5.23O471</code>, versi 1.02)</span> · <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/excerpts/06-visionos-client.md">excerpt</a></td><td>InnerTubeX <a href="https://github.com/MetrolistGroup/innertubex/commit/d36e583f47f7c112ced92515cf21e0ee27116521"><code>d36e583</code></a></td></tr>
+    <tr><td><span class="t-en">History grouping</span><span class="t-id">Pengelompokan riwayat</span></td><td><span class="t-en">Today → Yesterday → This week → Last week → <code>yyyy/MM</code> months</span><span class="t-id">Hari ini → Kemarin → Minggu ini → Minggu lalu → bulan <code>yyyy/MM</code></span></td><td><span class="t-en">InnerTune <a href="https://github.com/MetrolistGroup/Metrolist/commit/d22e22bd673c50e0cef48ecd2a073952100db85e"><code>d22e22bd6</code></a> (2023), inherited by Metrolist; also GPL-3.0</span><span class="t-id">InnerTune <a href="https://github.com/MetrolistGroup/Metrolist/commit/d22e22bd673c50e0cef48ecd2a073952100db85e"><code>d22e22bd6</code></a> (2023), diwarisi Metrolist; juga GPL-3.0</span></td></tr>
+    <tr><td><span class="t-en">Indonesian translations</span><span class="t-id">Terjemahan Indonesia</span></td><td><span class="t-en">24 Metrolist translations under renamed keys</span><span class="t-id">24 terjemahan Metrolist dengan key yang diganti</span> · <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/translations_metrolist_id_in_auvalys.csv">data</a></td><td><span class="t-en">Metrolist Weblate volunteers</span><span class="t-id">Relawan Weblate Metrolist</span></td></tr>
+    <tr><td><span class="t-en">Code strings</span><span class="t-id">String kode</span></td><td><span class="t-en">316 from pre-v14 Metrolist + 86 from Metrolist v14 (back-ported through Auralys)</span><span class="t-id">316 dari Metrolist pra-v14 + 86 dari Metrolist v14 (di-backport lewat Auralys)</span> · <a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/literals_metrolist_in_auvalys.tsv">data</a></td><td>—</td></tr>
+    <tr><td><span class="t-en">Database importer</span><span class="t-id">Pengimpor database</span></td><td><span class="t-en">Reads Metrolist/Auralys tables (<code>song_artist_map</code>, <code>playlist_song_map</code>, <code>bookmarkedAt</code>…) to migrate users</span><span class="t-id">Membaca tabel Metrolist/Auralys (<code>song_artist_map</code>, <code>playlist_song_map</code>, <code>bookmarkedAt</code>…) untuk migrasi pengguna</span></td><td>—</td></tr>
+  </table></div>
+  <details>
+    <summary><span class="t-en">Sample of the reused Indonesian translations</span><span class="t-id">Contoh terjemahan Indonesia yang dipakai ulang</span></summary>
+    <div class="tbl"><table>
+      <tr><th>Metrolist key</th><th>Auvalys key</th><th><span class="t-en">Text</span><span class="t-id">Teks</span></th></tr>
+      <tr><td><code>eq_download_db</code></td><td><code>sound_eq_autoeq_download</code></td><td>Unduh database AutoEQ (17 MB)</td></tr>
+      <tr><td><code>youtube_url_column</code></td><td><code>backup_csv_url_col</code></td><td>Kolom URL YouTube (opsional)</td></tr>
+      <tr><td><code>ai_error_no_lyrics</code></td><td><code>lyrics_translate_no_lyrics</code></td><td>Tidak ada lirik untuk diterjemahkan</td></tr>
+      <tr><td><code>hide_youtube_shorts</code></td><td><code>explore_set_hide_shorts</code></td><td>Sembunyikan YouTube Shorts</td></tr>
+      <tr><td><code>show_artist_description</code></td><td><code>explore_set_artist_description</code></td><td>Tampilkan deskripsi artis</td></tr>
+      <tr><td><code>clear_recognition_history</code></td><td><code>recognition_clear_all</code></td><td>Hapus riwayat pengenalan</td></tr>
+      <tr><td><code>sleep_timer_weekdays_weekends</code></td><td><code>playback_sleep_schedule_week</code></td><td>Hari kerja / Akhir pekan</td></tr>
+      <tr><td><code>daily_discover_for_fans_of</code></td><td><code>home_reason_fans</code></td><td>Untuk penggemar %1$s</td></tr>
+    </table></div>
+  </details>
+</section>
+
+<!-- ============================================================ SCREENSHOTS -->
+<section id="screens">
+  <div class="eyebrow"><span class="t-en">Side by side</span><span class="t-id">Berdampingan</span></div>
+  <h2><span class="t-en">Screenshot comparisons</span><span class="t-id">Perbandingan tangkapan layar</span></h2>
+  <p class="muted"><span class="t-en">Each pair shows the same screen in Metrolist (<span class="dot m"></span> pink theme) and Auvalys (<span class="dot a"></span> dark blue, liquid glass). The app in every screenshot was confirmed from its on-screen text (<a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/screenshot_text_attribution.csv">data</a>). Some layouts are shaped by YouTube Music's own data, so each pair is rated for how much it proves on its own.</span><span class="t-id">Setiap pasangan menampilkan layar yang sama di Metrolist (<span class="dot m"></span> tema pink) dan Auvalys (<span class="dot a"></span> biru gelap, liquid glass). Aplikasi di setiap tangkapan layar dipastikan dari teks di layarnya (<a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/screenshot_text_attribution.csv">data</a>). Sebagian tata letak dibentuk oleh data YouTube Music sendiri, jadi setiap pasangan diberi nilai seberapa kuat buktinya jika berdiri sendiri.</span></p>
+  <div class="pairs">
+
+    <article class="pair">
+      <div class="pair-head"><h3><span class="t-en">Song info</span><span class="t-id">Info lagu</span></h3><span class="strength s"><span class="t-en">Strong</span><span class="t-id">Kuat</span></span></div>
+      <div class="shots">
+        <figure><a href="evidence/screenshots/song-info_metrolist.jpg"><img src="evidence/screenshots/song-info_metrolist.jpg" alt="Metrolist song info sheet" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/song-info_auvalys.jpg"><img src="evidence/screenshots/song-info_auvalys.jpg" alt="Auvalys song info sheet" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+      </div>
+      <p><span class="t-en">General → Information groups; Title, Artists, Media ID, then Views, Likes, Dislikes, Itag, Stream client in the same order; bookmark for Media ID, key for Itag, play for Stream client; both report <b>VISIONOS</b>. Auvalys adds “Video mode”, the row DAPZ.DEV added in Auralys.</span><span class="t-id">Grup General → Information; Title, Artists, Media ID, lalu Views, Likes, Dislikes, Itag, Stream client dengan urutan yang sama; ikon bookmark untuk Media ID, kunci untuk Itag, play untuk Stream client; keduanya menampilkan <b>VISIONOS</b>. Auvalys menambah “Video mode”, baris yang ditambahkan DAPZ.DEV di Auralys.</span></p>
+    </article>
+
+    <article class="pair">
+      <div class="pair-head"><h3><span class="t-en">Equalizer and its “+” menu</span><span class="t-id">Equalizer dan menu “+”</span></h3><span class="strength m"><span class="t-en">Moderate</span><span class="t-id">Sedang</span></span></div>
+      <div class="shots three">
+        <figure><a href="evidence/screenshots/equalizer-menu_metrolist.jpg"><img src="evidence/screenshots/equalizer-menu_metrolist.jpg" alt="Metrolist equalizer with add menu" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/equalizer-menu_auvalys.jpg"><img src="evidence/screenshots/equalizer-menu_auvalys.jpg" alt="Auvalys equalizer with add menu" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+        <figure><a href="evidence/screenshots/equalizer_auvalys.jpg"><img src="evidence/screenshots/equalizer_auvalys.jpg" alt="Auvalys equalizer" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+      </div>
+      <p><span class="t-en">A “+” in the top bar opens the same two-item menu (AutoEQ, then “Import from file”) above a frequency-response graph with 100 / 1k / 10k gridlines. Auvalys's “Use equalizer”, “Fine tune by frequency” and “Save as preset” texts already exist in the Auralys source.</span><span class="t-id">Tombol “+” di bilah atas membuka menu dua item yang sama (AutoEQ, lalu “Import from file”) di atas grafik respons frekuensi dengan garis 100 / 1k / 10k. Teks Auvalys “Use equalizer”, “Fine tune by frequency”, dan “Save as preset” sudah ada di kode sumber Auralys.</span></p>
+    </article>
+
+    <article class="pair">
+      <div class="pair-head"><h3><span class="t-en">AutoEQ: choose a headphone model</span><span class="t-id">AutoEQ: pilih model headphone</span></h3><span class="strength m"><span class="t-en">Moderate</span><span class="t-id">Sedang</span></span></div>
+      <div class="shots">
+        <figure><a href="evidence/screenshots/autoeq-model_metrolist.jpg"><img src="evidence/screenshots/autoeq-model_metrolist.jpg" alt="Metrolist AutoEQ model list" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/autoeq-model_auvalys.jpg"><img src="evidence/screenshots/autoeq-model_auvalys.jpg" alt="Auvalys AutoEQ model list" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+      </div>
+      <p><span class="t-en">Same flow: “Select model” with a search box over the AutoEQ database (1Custom SA02, SA03, SA05, 1MORE Aero…) and a hint when a model has several variants. The list content comes from the AutoEQ project; the shared part is Metrolist's flow built on it.</span><span class="t-id">Alur yang sama: “Select model” dengan kotak pencarian di atas database AutoEQ (1Custom SA02, SA03, SA05, 1MORE Aero…) dan petunjuk jika model punya beberapa varian. Isi daftar berasal dari proyek AutoEQ; yang sama adalah alur Metrolist yang dibangun di atasnya.</span></p>
+    </article>
+
+    <article class="pair">
+      <div class="pair-head"><h3><span class="t-en">AutoEQ: choose profiles</span><span class="t-id">AutoEQ: pilih profil</span></h3><span class="strength m"><span class="t-en">Moderate</span><span class="t-id">Sedang</span></span></div>
+      <div class="shots">
+        <figure><a href="evidence/screenshots/autoeq-profiles_metrolist.jpg"><img src="evidence/screenshots/autoeq-profiles_metrolist.jpg" alt="Metrolist AutoEQ profile selection" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/autoeq-profiles_auvalys.jpg"><img src="evidence/screenshots/autoeq-profiles_auvalys.jpg" alt="Auvalys AutoEQ profile selection" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+      </div>
+      <p><span class="t-en">The same next step: “Select profiles” for the chosen model, a checkbox per measurement with its source (DHRME), and a full-width “Save profiles” button at the bottom.</span><span class="t-id">Langkah berikutnya yang sama: “Select profiles” untuk model yang dipilih, satu kotak centang per pengukuran beserta sumbernya (DHRME), dan tombol “Save profiles” selebar layar di bawah.</span></p>
+    </article>
+
+    <article class="pair">
+      <div class="pair-head"><h3><span class="t-en">Lyrics re-sync button</span><span class="t-id">Tombol sinkron ulang lirik</span></h3><span class="strength m"><span class="t-en">Moderate</span><span class="t-id">Sedang</span></span></div>
+      <div class="shots">
+        <figure><a href="evidence/screenshots/lyrics-resync_metrolist.jpg"><img src="evidence/screenshots/lyrics-resync_metrolist.jpg" alt="Metrolist lyrics with Re-sync pill" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/lyrics-resync_auvalys.jpg"><img src="evidence/screenshots/lyrics-resync_auvalys.jpg" alt="Auvalys lyrics with Sync again pill" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+      </div>
+      <p><span class="t-en">When you scroll away from the current line, both show a floating pill in the same spot above the track info (“Re-sync” / “Sync again”). The Auvalys wording, “Sync again”, is in the Auralys source.</span><span class="t-id">Saat menggulir menjauh dari baris aktif, keduanya menampilkan tombol mengambang di posisi yang sama di atas info lagu (“Re-sync” / “Sync again”). Teks Auvalys, “Sync again”, ada di kode sumber Auralys.</span></p>
+    </article>
+
+    <article class="pair">
+      <div class="pair-head"><h3><span class="t-en">Artist page</span><span class="t-id">Halaman artis</span></h3><span class="strength m"><span class="t-en">Moderate</span><span class="t-id">Sedang</span></span></div>
+      <div class="shots">
+        <figure><a href="evidence/screenshots/artist_metrolist.jpg"><img src="evidence/screenshots/artist_metrolist.jpg" alt="Metrolist artist page" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/artist_auvalys.jpg"><img src="evidence/screenshots/artist_auvalys.jpg" alt="Auvalys artist page" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+      </div>
+      <p><span class="t-en">Same order: full-bleed photo, name, a primary button (Subscribe / Follow), Radio, Shuffle, then “About” with subscriber count, description and “Show more”, then “Top songs →”.</span><span class="t-id">Urutan yang sama: foto penuh, nama, tombol utama (Subscribe / Follow), Radio, Shuffle, lalu “About” dengan jumlah subscriber, deskripsi dan “Show more”, kemudian “Top songs →”.</span></p>
+    </article>
+
+    <article class="pair">
+      <div class="pair-head"><h3><span class="t-en">Search results</span><span class="t-id">Hasil pencarian</span></h3><span class="strength w"><span class="t-en">Weak alone</span><span class="t-id">Lemah jika sendiri</span></span></div>
+      <div class="shots">
+        <figure><a href="evidence/screenshots/search_metrolist.jpg"><img src="evidence/screenshots/search_metrolist.jpg" alt="Metrolist search results" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/search_auvalys.jpg"><img src="evidence/screenshots/search_auvalys.jpg" alt="Auvalys search results" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+      </div>
+      <p><span class="t-en">Same filter chips, “Top result” then “Songs”, and a voice button at the bottom right. The chips and section names come from YouTube Music's API, so this pair supports the others but proves little by itself.</span><span class="t-id">Chip filter yang sama, “Top result” lalu “Songs”, dan tombol suara di kanan bawah. Chip dan nama bagian berasal dari API YouTube Music, jadi pasangan ini hanya mendukung bukti lain dan tidak banyak membuktikan jika berdiri sendiri.</span></p>
+    </article>
+
+    <article class="pair">
+      <div class="pair-head"><h3><span class="t-en">Music recognition history</span><span class="t-id">Riwayat pengenalan musik</span></h3><span class="strength w"><span class="t-en">Weak alone</span><span class="t-id">Lemah jika sendiri</span></span></div>
+      <div class="shots three">
+        <figure><a href="evidence/screenshots/recognize_metrolist.jpg"><img src="evidence/screenshots/recognize_metrolist.jpg" alt="Metrolist recognize music screen" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/recognition-history_metrolist.jpg"><img src="evidence/screenshots/recognition-history_metrolist.jpg" alt="Metrolist recognition history" loading="lazy"></a><figcaption><span class="dot m"></span>Metrolist</figcaption></figure>
+        <figure><a href="evidence/screenshots/recognition-history_auvalys.jpg"><img src="evidence/screenshots/recognition-history_auvalys.jpg" alt="Auvalys recognition history" loading="lazy"></a><figcaption><span class="dot a"></span>Auvalys</figcaption></figure>
+      </div>
+      <p><span class="t-en">Same feature (Shazam-based recognition with a saved history) and the same empty state: a centered history icon above one line of text. A common pattern; listed for completeness. (These Metrolist screenshots use a blue theme.)</span><span class="t-id">Fitur yang sama (pengenalan berbasis Shazam dengan riwayat tersimpan) dan tampilan kosong yang sama: ikon riwayat di tengah di atas satu baris teks. Pola yang umum; dicantumkan agar lengkap. (Tangkapan layar Metrolist ini memakai tema biru.)</span></p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ WHAT WAS REBUILT -->
+<section id="rebuilt">
+  <div class="eyebrow"><span class="t-en">Fairness</span><span class="t-id">Keadilan</span></div>
+  <h2><span class="t-en">What actually was rebuilt</span><span class="t-id">Yang benar-benar dibangun ulang</span></h2>
+  <p><span class="t-en">The analysis also looked for evidence against copying, and found real changes:</span><span class="t-id">Analisis ini juga mencari bukti yang melemahkan tuduhan penyalinan, dan menemukan perubahan nyata:</span></p>
+  <ul class="tight t-en">
+    <li>The database schema is new: different tables and columns (Metrolist's <code>song_artist_map</code> design is gone).</li>
+    <li>Resource keys were renamed: only 32 of about 2,700 key names still match Metrolist.</li>
+    <li>Packages were renamed and the code is obfuscated with R8, so class names no longer show the origin.</li>
+    <li>The Shazam client was rewritten (different user agents, time zones and messages); only 6 of 160 regular expressions match, all generic.</li>
+    <li>The visual design changed (liquid-glass style, new navigation).</li>
+  </ul>
+  <ul class="tight t-id">
+    <li>Skema database baru: tabel dan kolom berbeda (desain <code>song_artist_map</code> milik Metrolist sudah tidak ada).</li>
+    <li>Key resource diganti nama: hanya 32 dari sekitar 2.700 nama key yang masih sama dengan Metrolist.</li>
+    <li>Paket diganti nama dan kode diobfuscate dengan R8, sehingga nama kelas tidak lagi menunjukkan asalnya.</li>
+    <li>Klien Shazam ditulis ulang (user agent, zona waktu, dan pesan berbeda); hanya 6 dari 160 regular expression yang sama, semuanya umum.</li>
+    <li>Desain visual berubah (gaya liquid glass, navigasi baru).</li>
+  </ul>
+  <div class="note ok"><div class="t-en">These changes alter the surface. They do not remove what the previous sections show: Auralys identifiers, Auralys edits to Metrolist files, Metrolist's screen design and Metrolist volunteers' translations are still inside. Under the GPL, a modified version of GPL code is still covered by the GPL, however much it is restructured.</div><div class="t-id">Perubahan ini mengubah tampilan luarnya. Perubahan ini tidak menghapus apa yang ditunjukkan bagian-bagian sebelumnya: identitas Auralys, editan Auralys pada file Metrolist, desain layar Metrolist, dan terjemahan relawan Metrolist masih ada di dalamnya. Menurut GPL, versi modifikasi dari kode GPL tetap tunduk pada GPL, sebanyak apa pun strukturnya diubah.</div></div>
+</section>
+
+<!-- ============================================================ GPL -->
+<section id="gpl">
+  <div class="eyebrow">GPL-3.0</div>
+  <h2><span class="t-en">What the license requires, and what is missing</span><span class="t-id">Apa yang diwajibkan lisensi, dan apa yang tidak dipenuhi</span></h2>
+  <div class="tbl"><table>
+    <tr><th><span class="t-en">GPL-3.0 requirement</span><span class="t-id">Kewajiban GPL-3.0</span></th><th>Auralys</th><th>Auvalys</th></tr>
+    <tr><td><span class="t-en">§6: give the complete corresponding source with every binary you distribute</span><span class="t-id">§6: sertakan kode sumber lengkap untuk setiap binary yang didistribusikan</span></td><td><span class="t-en">Only 4.3.6, published after the report. None for 4.1.0 or the Windows build.</span><span class="t-id">Hanya 4.3.6, dipublikasikan setelah dilaporkan. Tidak ada untuk 4.1.0 maupun versi Windows.</span></td><td><span class="t-en">None. Distributed as “closed-source software”.</span><span class="t-id">Tidak ada. Didistribusikan sebagai “closed-source software”.</span></td></tr>
+    <tr><td><span class="t-en">§4–5: keep copyright and license notices, credit the original, mark your changes, license the whole work under GPL-3.0</span><span class="t-id">§4–5: pertahankan pemberitahuan hak cipta dan lisensi, beri kredit ke karya asli, tandai perubahan, lisensikan seluruh karya di bawah GPL-3.0</span></td><td><span class="t-en">No license file or Metrolist credit in the 4.1.0 APK.</span><span class="t-id">Tidak ada file lisensi atau kredit Metrolist di APK 4.1.0.</span></td><td><span class="t-en">No Metrolist credit; the notice says closed source.</span><span class="t-id">Tidak ada kredit Metrolist; pemberitahuannya menyebut closed source.</span></td></tr>
+    <tr><td><span class="t-en">§8: a violation ends your license; fixing it within 30 days of first notice restores it</span><span class="t-id">§8: pelanggaran mengakhiri lisensi; memperbaikinya dalam 30 hari sejak pemberitahuan pertama memulihkannya</span></td><td colspan="2"><span class="t-en">First notice: issue #5149 on 2026-11-21. Relaunching the code base as closed source after that notice is the opposite of a fix.</span><span class="t-id">Pemberitahuan pertama: issue #5149 pada 2026-11-21. Meluncurkan ulang basis kode sebagai closed source setelah pemberitahuan itu adalah kebalikan dari perbaikan.</span></td></tr>
+  </table></div>
+  <div class="note bad">
+    <div class="t-en"><strong class="h">Assessment</strong>Auralys violated GPL-3.0 by distributing Metrolist-based binaries without source and without notices; a Metrolist maintainer confirmed it in issue #5149. For Auvalys, the evidence above indicates it is a continuation of Auralys and therefore a modified version of Metrolist's GPL-3.0 code, distributed without source. Compliance would mean publishing the complete source of every distributed version (Auralys 4.1.0, 4.3.6, the Windows build and Auvalys 5.0.0) under GPL-3.0 with Metrolist credited, or stopping distribution. Only the copyright holders (Metrolist's contributors) can enforce the license; this page is not legal advice.</div>
+    <div class="t-id"><strong class="h">Penilaian</strong>Auralys melanggar GPL-3.0 karena mendistribusikan binary berbasis Metrolist tanpa kode sumber dan tanpa pemberitahuan; seorang maintainer Metrolist sudah memastikannya di issue #5149. Untuk Auvalys, bukti di atas menunjukkan bahwa Auvalys adalah kelanjutan Auralys dan karena itu merupakan versi modifikasi dari kode GPL-3.0 Metrolist, yang didistribusikan tanpa kode sumber. Agar patuh, kode sumber lengkap setiap versi yang didistribusikan (Auralys 4.1.0, 4.3.6, versi Windows, dan Auvalys 5.0.0) harus dipublikasikan di bawah GPL-3.0 dengan kredit ke Metrolist, atau distribusinya dihentikan. Hanya pemegang hak cipta (para kontributor Metrolist) yang dapat menegakkan lisensi; halaman ini bukan nasihat hukum.</div>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section id="method">
+  <div class="eyebrow"><span class="t-en">Reproduce it</span><span class="t-id">Ulangi sendiri</span></div>
+  <h2><span class="t-en">Method and data</span><span class="t-id">Metode dan data</span></h2>
+  <ol class="t-en">
+    <li>Decompiled both APKs with <a href="https://github.com/skylot/jadx">jadx</a> 1.5.3 (and apktool 2.12.1 for resources); read package names and signing certificates with Android build-tools 36 (<code>aapt</code>, <code>apksigner</code>).</li>
+    <li>Cloned Metrolist (all branches, including the pre-v14 history), InnerTubeX and the Auralys fork.</li>
+    <li>Compared Auralys with Metrolist file by file using git blob hashes and Python <code>difflib</code>.</li>
+    <li>Extracted every string literal from the Metrolist, Auralys and decompiled Auvalys code and intersected them, split by origin (pre-v14 Metrolist, Metrolist v14, Auralys only).</li>
+    <li>Compared UI texts and translations from the resource files, and attributed each screenshot from its on-screen text.</li>
+    <li>Read the matching code by hand for the items highlighted above (excerpts in <a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/excerpts/">evidence/excerpts</a>).</li>
+  </ol>
+  <ol class="t-id">
+    <li>Mendekompilasi kedua APK dengan <a href="https://github.com/skylot/jadx">jadx</a> 1.5.3 (dan apktool 2.12.1 untuk resource); membaca nama paket dan sertifikat tanda tangan dengan Android build-tools 36 (<code>aapt</code>, <code>apksigner</code>).</li>
+    <li>Meng-clone Metrolist (semua branch, termasuk riwayat pra-v14), InnerTubeX, dan fork Auralys.</li>
+    <li>Membandingkan Auralys dengan Metrolist file per file memakai hash blob git dan Python <code>difflib</code>.</li>
+    <li>Mengambil semua string literal dari kode Metrolist, Auralys, dan Auvalys hasil dekompilasi lalu mencari irisannya, dipisah menurut asal (Metrolist pra-v14, Metrolist v14, khusus Auralys).</li>
+    <li>Membandingkan teks UI dan terjemahan dari file resource, dan menentukan aplikasi di setiap tangkapan layar dari teks di layarnya.</li>
+    <li>Membaca langsung kode yang cocok untuk hal-hal yang disorot di atas (kutipan di <a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/excerpts/">evidence/excerpts</a>).</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>APK</th><th>SHA-256</th></tr>
+    <tr><td>Auvalys-5.0.0.apk</td><td><code>5b1b9bffd07b075cfb045c0cb9c201646890031817c5af5d6e80fa95250dc3c9</code></td></tr>
+    <tr><td>auralys.4.1.0.final.apk</td><td><code>011479a95386ad048368682c088bc13960851d8efc10f3cc5124818fdbf34e43</code></td></tr>
+  </table></div>
+  <p><span class="t-en">Run <code>scripts/reproduce.sh /path/to/Auvalys-5.0.0.apk</code> to regenerate every file in <a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/data/">evidence/data</a>. The APKs and full decompiled sources are not redistributed here; check your own copy against the hashes above.</span><span class="t-id">Jalankan <code>scripts/reproduce.sh /path/ke/Auvalys-5.0.0.apk</code> untuk membuat ulang semua file di <a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/data/">evidence/data</a>. APK dan hasil dekompilasi lengkap tidak didistribusikan ulang di sini; cocokkan salinan Anda dengan hash di atas.</span></p>
+  <details>
+    <summary><span class="t-en">Files in this repository</span><span class="t-id">File di repositori ini</span></summary>
+    <ul class="tight">
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/summary.json">evidence/data/summary.json</a> · <span class="t-en">all headline numbers</span><span class="t-id">semua angka utama</span></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/apk_identities.txt">evidence/data/apk_identities.txt</a> · <span class="t-en">hashes, packages, certificates</span><span class="t-id">hash, paket, sertifikat</span></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/auralys_vs_metrolist_files.csv">evidence/data/auralys_vs_metrolist_files.csv</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/auralys_dapz_commits.txt">evidence/data/auralys_dapz_commits.txt</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/literals_metrolist_in_auvalys.tsv">evidence/data/literals_metrolist_in_auvalys.tsv</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/literals_metrolist_v14_via_auralys_in_auvalys.tsv">evidence/data/literals_metrolist_v14_via_auralys_in_auvalys.tsv</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/literals_dapz_auralys_only_in_auvalys.tsv">evidence/data/literals_dapz_auralys_only_in_auvalys.tsv</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/translations_metrolist_id_in_auvalys.csv">evidence/data/translations_metrolist_id_in_auvalys.csv</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/ui_text_auralys_in_auvalys.csv">evidence/data/ui_text_auralys_in_auvalys.csv</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/blob/main/evidence/data/screenshot_text_attribution.csv">evidence/data/screenshot_text_attribution.csv</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/excerpts/">evidence/excerpts/</a> · <span class="t-en">side-by-side code</span><span class="t-id">kode berdampingan</span></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/screenshots/">evidence/screenshots/</a>, <a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/claims/">evidence/claims/</a></li>
+      <li><a href="https://github.com/realidkroo-pixel/dummyones/tree/main/scripts/">scripts/</a> · reproduce.sh, compare.py</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============================================================ SOURCES -->
+<section id="sources">
+  <div class="eyebrow"><span class="t-en">Sources</span><span class="t-id">Sumber</span></div>
+  <h2><span class="t-en">Sources</span><span class="t-id">Sumber</span></h2>
+  <ul class="src">
+    <li>Metrolist · <a href="https://github.com/MetrolistGroup/Metrolist">github.com/MetrolistGroup/Metrolist</a> (GPL-3.0)</li>
+    <li>InnerTubeX · <a href="https://github.com/MetrolistGroup/innertubex">github.com/MetrolistGroup/innertubex</a> (GPL-3.0)</li>
+    <li><span class="t-en">Metrolist issue #5149, “Unattributed fork/rebrand of Metrolist (Auralys / com.auralyst.app) without public source code”</span><span class="t-id">Issue Metrolist #5149, “Unattributed fork/rebrand of Metrolist (Auralys / com.auralyst.app) without public source code”</span> · <a href="https://github.com/MetrolistGroup/Metrolist/issues/5149">github.com/MetrolistGroup/Metrolist/issues/5149</a></li>
+    <li>Auralys · <a href="https://github.com/zouvaa040/Auralys">github.com/zouvaa040/Auralys</a> · <span class="t-en">main commit</span><span class="t-id">commit utama</span> <a href="https://github.com/zouvaa040/Auralys/commit/f40dbe1d45d6684793db14c5b73adcd52d6d844a">f40dbe1d</a></li>
+    <li><span class="t-en">Metrolist commits cited</span><span class="t-id">Commit Metrolist yang dikutip</span>: <a href="https://github.com/MetrolistGroup/Metrolist/commit/03da12d2fa8eedde2768326ed2b59657830b08a1">03da12d2f</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/346c67e01d72d91f72dbc6a44c5b36497b24c5c1">346c67e01</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/223d8eefad3bdd1e61e5ddf39ec09e6b065e7b8c">223d8eefa</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/562fd748d91d7262a40055b24fbf5ef17e65c3d7">562fd748d</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/6f3b8b0029aab2acc77919a2ac3a6f39d9baecf6">6f3b8b002</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/e7890f1586c862daba24bee63a01d2c8f705cabd">e7890f158</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/c99c3e0659bb256d8eedd433adbef52e69a4550b">c99c3e065</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/e6fea3b36c68841bad21daa6252e1d69ecd3afbe">e6fea3b36</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/d22e22bd673c50e0cef48ecd2a073952100db85e">d22e22bd6</a>, <a href="https://github.com/MetrolistGroup/Metrolist/commit/5ec18a3b0bfdead4984ddabaa16e98e929b7df9d">5ec18a3b0</a></li>
+    <li><span class="t-en">InnerTubeX commit cited</span><span class="t-id">Commit InnerTubeX yang dikutip</span>: <a href="https://github.com/MetrolistGroup/innertubex/commit/d36e583f47f7c112ced92515cf21e0ee27116521">d36e583</a></li>
+    <li><span class="t-en">GNU General Public License v3.0</span><span class="t-id">GNU General Public License v3.0</span> · <a href="https://www.gnu.org/licenses/gpl-3.0.html">gnu.org/licenses/gpl-3.0.html</a></li>
+    <li>jadx · <a href="https://github.com/skylot/jadx">github.com/skylot/jadx</a> · AutoEq · <a href="https://github.com/jaakkopasanen/AutoEq">github.com/jaakkopasanen/AutoEq</a></li>
+    <li><span class="t-en">The developer's claims: screenshots of the public “INFO DAPZ DEV” channel, supplied by the repository owner (<a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/claims/">evidence/claims</a>). The analyzed APKs were also supplied by the repository owner; their hashes are listed above.</span><span class="t-id">Klaim pengembang: tangkapan layar saluran publik “INFO DAPZ DEV”, diberikan oleh pemilik repositori (<a href="https://github.com/realidkroo-pixel/dummyones/tree/main/evidence/claims/">evidence/claims</a>). APK yang dianalisis juga diberikan oleh pemilik repositori; hash-nya tercantum di atas.</span></li>
+  </ul>
+  <div class="note info" style="margin-top:16px">
+    <div class="t-en"><strong class="h">Corrections and right of reply</strong>If any finding here is wrong, or if the developer publishes the source, please open an issue on this repository and the page will be updated.</div>
+    <div class="t-id"><strong class="h">Koreksi dan hak jawab</strong>Jika ada temuan yang keliru, atau jika pengembang mempublikasikan kode sumbernya, silakan buka issue di repositori ini dan halaman akan diperbarui.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="t-en">Analysis prepared with the help of Claude (Anthropic AI) · Last updated 2026-12-03 · Content of this repository: GPL-3.0 (see LICENSE). Screenshots and quoted code belong to their respective authors and are reproduced as evidence.</div>
+    <div class="t-id">Analisis disusun dengan bantuan Claude (AI Anthropic) · Terakhir diperbarui 2026-12-03 · Isi repositori ini: GPL-3.0 (lihat LICENSE). Tangkapan layar dan kode yang dikutip adalah milik pembuatnya masing-masing dan ditampilkan sebagai bukti.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='auvalys-analysis-lang';
+  function set(lang){
+    document.body.className = 'l-' + lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang===lang)); });
+    try{ localStorage.setItem(KEY, lang); }catch(e){}
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem(KEY); }catch(e){}
+  var fromUrl=(location.hash.match(/lang=(en|id)/)||[])[1];
+  var initial=fromUrl || saved || ((navigator.language||'').toLowerCase().indexOf('id')===0 ? 'id' : 'en');
+  set(initial);
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.lang); }); });
+})();
+</script>
+</body>
+</html>

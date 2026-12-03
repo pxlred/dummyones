@@ -1,0 +1,29 @@
+# zouvaa040/Auralys — commits by DAPZ.DEV on top of Metrolist history
+# repo: https://github.com/zouvaa040/Auralys (GitHub fork of MetrolistGroup/Metrolist, created 2026-11-21T16:22:00Z, issues disabled)
+
+1045b0af42084247ccbfb6a90ccd4c5a818e35a7
+  date:   2026-11-21 23:35:17 +0700
+  author: DAPZ.DEV <zouvaa040@users.noreply.github.com>
+  title:  README: new look
+
+84d96646e56b2493bbe576cdae07c178448813c0
+  date:   2026-11-21 23:33:06 +0700
+  author: DAPZ.DEV <zouvaa040@users.noreply.github.com>
+  title:  Remove files left over from Metrolist
+
+5a61baa390f8de3fcb0e391fd9b4d14f26e0cf3e
+  date:   2026-11-21 23:28:07 +0700
+  author: DAPZ.DEV <zouvaa040@users.noreply.github.com>
+  title:  README: credit Metrolist only
+
+55f7e08a46ff05692deda825fb580ff8ed14f0bf
+  date:   2026-11-21 23:26:41 +0700
+  author: DAPZ.DEV <zouvaa040@users.noreply.github.com>
+  title:  README: correct download link
+
+f40dbe1d45d6684793db14c5b73adcd52d6d844a
+  date:   2026-11-21 23:23:32 +0700
+  author: DAPZ.DEV <zouvaa040@users.noreply.github.com>
+  title:  Auralys 4.3.6 (versionCode 459)
+
+# Commits in the fork not authored by DAPZ.DEV (Metrolist history: nyxiereal, Adriel and other contributors): 926

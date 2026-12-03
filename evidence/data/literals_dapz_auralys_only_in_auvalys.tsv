@@ -1,0 +1,132 @@
+# literal	first source file it comes from
+"Only RoundedRectangularShape or CornerBasedShape is supported in lens effects."	app/src/main/kotlin/com/metrolist/music/ui/component/backdrop/effects/Lens.kt
+"21ea11a6ac75a5f3e01fd365d29c18e0a4a8b7dc09f89bbb5d73910190c6acaf"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyHashes.kt
+"=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyAccount.kt
+"https://open.spotifycdn.com/cdn/build/web-player/"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyCanvasQuery.kt
+"Inter, the closest open font to San Francisco"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"content://media/external/audio/media/"	app/src/main/kotlin/com/metrolist/music/local/LocalMusic.kt
+"https://api-lyrics.simpmusic.org/v1/"	app/src/main/kotlin/com/metrolist/music/lyrics/SimpMusicLyricsProvider.kt
+"watchEndpointMusicSupportedConfigs"	app/src/main/kotlin/com/metrolist/music/version/OfficialCounterpart.kt
+"omx.qcom.video.decoder.hevcswvdec"	app/src/main/kotlin/com/metrolist/music/video/VideoFormats.kt
+"datastore/settings.preferences_pb"	app/src/main/kotlin/com/metrolist/music/sync/SyncAndroid.kt
+"https://www.tiktok.com/@dappxml29"	app/src/main/kotlin/com/metrolist/music/discord/DiscordDefaults.kt
+"accessTokenExpirationTimestampMs"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyTokenMinter.kt
+"https://music.apple.com/us/new"	app/src/main/kotlin/com/metrolist/music/canvas/AnimatedArtworkRepository.kt
+"containerDetailHeaderLockup"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"enableWatchFeedEntrypoint"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyApi.kt
+"RefractionWithDispersion"	app/src/main/kotlin/com/metrolist/music/ui/component/backdrop/effects/Lens.kt
+"watchEndpointMusicConfig"	app/src/main/kotlin/com/metrolist/music/version/OfficialCounterpart.kt
+"https://t.me/ryuzinetshh"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AboutScreen.kt
+"https://www.spotify.com"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyAccount.kt
+"PersistedQueryNotFound"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyApi.kt
+"embed.music.apple.com"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"Your phone's own font"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"geo.music.apple.com"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"Aa Bb Cc 0123456789"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/FontSettingsCard.kt
+"SELECT id FROM song"	app/src/main/kotlin/com/metrolist/music/sync/SyncRoomStore.kt
+"chromaticAberration"	app/src/main/kotlin/com/metrolist/music/ui/component/backdrop/effects/Lens.kt
+"musik fokus belajar"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"playlistSongsAdded"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+"sans-serif-medium"	app/src/main/kotlin/com/metrolist/music/poster/PosterText.kt
+"playlistsExtended"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+"^[A-Za-z0-9]{22}$"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"hip hop indonesia"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"status_bar_height"	app/src/main/kotlin/com/metrolist/music/playback/DynamicIslandController.kt
+"tidak ada koneksi"	app/src/main/kotlin/com/metrolist/music/ui/component/IosHud.kt
+"original version"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"sans-serif-black"	app/src/main/kotlin/com/metrolist/music/poster/PosterText.kt
+"playlistsCreated"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+"buffer too small"	app/src/main/kotlin/com/metrolist/music/playback/audio/LoudnessEngine.kt
+"play.spotify.com"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"refractionHeight"	app/src/main/kotlin/com/metrolist/music/ui/component/backdrop/effects/Lens.kt
+"refractionAmount"	app/src/main/kotlin/com/metrolist/music/ui/component/backdrop/effects/Lens.kt
+"lagu pop terbaru"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"; charset=utf-8"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyTransport.kt
+"auralys-sync-v1"	app/src/main/kotlin/com/metrolist/music/sync/SyncProtocol.kt
+"poster_stickers"	app/src/main/kotlin/com/metrolist/music/poster/PosterIO.kt
+"dangdut terbaru"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"indie indonesia"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"Menlo (SF Mono)"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"add to playlist"	app/src/main/kotlin/com/metrolist/music/ui/screens/PeekMenu.kt
+"tidak ditemukan"	app/src/main/kotlin/com/metrolist/music/ui/component/IosHud.kt
+"Slightly light"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"auralys://sync"	app/src/main/kotlin/com/metrolist/music/sync/SyncProtocol.kt
+"official video"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyCanvasMatch.kt
+"rock indonesia"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"Helvetica Neue"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"subtitleLinks"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"remasterizado"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"remasterizada"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"searchesAdded"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+"fetchPlaylist"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyHashes.kt
+"lagu semangat"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"akustik cover"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"koplo terbaru"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"Space Grotesk"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"authorization"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyTransport.kt
+"youtube music"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsRecheck434.kt
+"no connection"	app/src/main/kotlin/com/metrolist/music/ui/component/IosHud.kt
+"before-sync-"	app/src/main/kotlin/com/metrolist/music/sync/SyncSupport.kt
+"betterlyrics"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsRecheck434.kt
+"@ryuzinetshh"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AboutScreen.kt
+"original mix"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"download of "	app/src/main/kotlin/com/metrolist/music/playback/CacheFormatPin.kt
+"Client-Token"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyApi.kt
+"App-Platform"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyCanvasClient.kt
+".spotify.com"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyCanvasClient.kt
+"savedSkipped"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+" MB used of "	app/src/main/kotlin/com/metrolist/music/utils/CrashHandler.kt
+"spotify.link"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"GenericError"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyParsers.kt
+"bass boosted"	app/src/main/kotlin/com/metrolist/music/version/TrackMatcher.kt
+"iOS (SF Pro)"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"cornerRadii"	app/src/main/kotlin/com/metrolist/music/ui/component/backdrop/effects/Lens.kt
+"omx.google."	app/src/main/kotlin/com/metrolist/music/video/VideoFormats.kt
+"omx.ffmpeg."	app/src/main/kotlin/com/metrolist/music/video/VideoFormats.kt
+"c2.android."	app/src/main/kotlin/com/metrolist/music/video/VideoFormats.kt
+"trackLockup"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"anniversary"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"remastering"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyCanvasMatch.kt
+"eventsAdded"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+"isAnonymous"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyTokenMinter.kt
+"collections"	app/src/main/kotlin/com/metrolist/music/ui/screens/library/LibraryMixScreen.kt
+"bassboosted"	app/src/main/kotlin/com/metrolist/music/version/TrackMatcher.kt
+"depthEffect"	app/src/main/kotlin/com/metrolist/music/ui/component/backdrop/effects/Lens.kt
+"gstatic.com"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyLogin.kt
+"lagu santai"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"jazz santai"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"musik tidur"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"iOS Rounded"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"Avenir Next"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"compilation"	innertube/src/main/kotlin/com/metrolist/innertube/pages/SearchRanking.kt
+"searchTerm"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyCanvasQuery.kt
+"c2.google."	app/src/main/kotlin/com/metrolist/music/video/VideoFormats.kt
+"entityType"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"dictionary"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistLinkImport.kt
+"video/hevc"	app/src/main/kotlin/com/metrolist/music/video/VideoFormats.kt
+"video/av01"	app/src/main/kotlin/com/metrolist/music/video/VideoFormats.kt
+"permission"	app/src/main/kotlin/com/metrolist/music/ui/screens/library/LocalSongsScreen.kt
+"orchestral"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"remastered"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"visualizer"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"visualiser"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"uncensored"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"soundtrack"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHitMatch.kt
+"graphic_eq"	app/src/main/kotlin/com/metrolist/music/eq/data/GraphicEq.kt
+"@dappxml29"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AboutScreen.kt
+"smartphone"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyTokenMinter.kt
+"Set-Cookie"	app/src/main/kotlin/com/metrolist/music/spotify/SpotifyTransport.kt
+"songsAdded"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+"likedAdded"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+"savedAdded"	app/src/main/kotlin/com/metrolist/music/sync/SyncMerge.kt
+"album_song"	app/src/main/kotlin/com/metrolist/music/ui/screens/AlbumScreen.kt
+"sans-serif"	app/src/main/kotlin/com/metrolist/music/poster/PosterText.kt
+"binilyrics"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsRecheck434.kt
+"BiniLyrics"	app/src/main/kotlin/com/metrolist/music/lyrics/BiniLyricsProvider.kt
+"lyricsplus"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsRecheck434.kt
+"shadowTone"	app/src/main/kotlin/com/metrolist/music/poster/PosterSaved.kt
+"lagu galau"	app/src/main/kotlin/com/metrolist/music/ui/screens/search/SearchDiscovery.kt
+"SF Compact"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"Noteworthy"	app/src/main/kotlin/com/metrolist/music/ui/theme/AppFont.kt
+"singername"	app/src/main/kotlin/com/metrolist/kugou/models/SearchSongResponse.kt
+"tidak bisa"	app/src/main/kotlin/com/metrolist/music/ui/component/IosHud.kt

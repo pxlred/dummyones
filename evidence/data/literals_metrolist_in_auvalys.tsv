@@ -1,0 +1,317 @@
+# literal	first source file it comes from
+"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"CREATE INDEX IF NOT EXISTS `index_song_albumId` ON `song` (`albumId`)"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"	src/commonMain/kotlin/com/metrolist/innertubex/extraction/PlaybackNonce.kt
+"https://upload.youtube.com/upload/usermusic/http?authuser="	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"https://amp.shazam.com/discovery/v5/en/US/android/-/tag/"	app/src/main/kotlin/com/metrolist/shazamkit/Shazam.kt
+"https://mobileservice.kugou.com/api/v3/search/song"	app/src/main/kotlin/com/metrolist/kugou/KuGou.kt
+"https://api.inceptionlabs.ai/v1/chat/completions"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"https://openrouter.ai/api/v1/chat/completions"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"FEmusic_library_non_music_audio_channels_list"	innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt
+"https://api.openai.com/v1/chat/completions"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"https://api.perplexity.ai/chat/completions"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"https://api.mistral.ai/v1/chat/completions"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"MUSIC_PAGE_TYPE_NON_MUSIC_AUDIO_TRACK_PAGE"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"musicResponsiveListItemFixedColumnRenderer"	innertube/src/main/kotlin/com/metrolist/innertube/models/MusicResponsiveListItemRenderer.kt
+"https://music.youtube.com/playlist?list="	app/src/main/kotlin/com/metrolist/music/db/entities/PlaylistEntity.kt
+"FEmusic_library_privately_owned_releases"	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"MUSIC_PAGE_TYPE_PODCAST_SHOW_DETAIL_PAGE"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"https://api-free.deepl.com/v2/translate"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"FEmusic_library_privately_owned_artist"	app/src/main/kotlin/com/metrolist/music/db/entities/ArtistEntity.kt
+"FEmusic_library_privately_owned_tracks"	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"com.google.android.projection.gearhead"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/SettingsScreen.kt
+"Title,Artist,Album,YouTube Video ID\\n"	app/src/main/kotlin/com/metrolist/music/utils/PlaylistExporter.kt
+"https://api.anthropic.com/v1/messages"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"https://api.x.ai/v1/chat/completions"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"FEmusic_library_non_music_audio_list"	innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt
+"\\nhttps://music.youtube.com/watch?v="	app/src/main/kotlin/com/metrolist/music/ui/component/LyricsComponents.kt
+"musicImmersiveCarouselShelfRenderer"	innertube/src/main/kotlin/com/metrolist/innertube/models/SectionListRenderer.kt
+"music/delete_privately_owned_entity"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"http://www.w3.org/ns/ttml#parameter"	app/src/main/kotlin/com/metrolist/music/betterlyrics/TTMLParser.kt
+"X-Goog-Upload-Header-Content-Length"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"https://music.youtube.com/watch?v="	app/src/main/kotlin/com/metrolist/music/discord/DiscordDefaults.kt
+"https://api.deepl.com/v2/translate"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"https://music.youtube.com/channel/"	app/src/main/kotlin/com/metrolist/music/ui/menu/ArtistMenu.kt
+"data:audio/vnd.shazam.sig;base64,"	app/src/main/kotlin/com/metrolist/music/recognition/ShazamSignatureGenerator.kt
+"https://lyrics.kugou.com/download"	app/src/main/kotlin/com/metrolist/kugou/KuGou.kt
+"https://lyrics-api.binimum.org/"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsPlusProvider.kt
+"FEmusic_library_privately_owned"	app/src/main/kotlin/com/metrolist/music/playback/MusicService.kt
+"application/json; charset=utf-8"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"https://lyrics.kugou.com/search"	app/src/main/kotlin/com/metrolist/kugou/KuGou.kt
+"FEmusic_library_non_music_audio"	app/src/main/kotlin/com/metrolist/music/ui/screens/HomeScreen.kt
+"ACTION_SET_PLAYLIST_DESCRIPTION"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"FEmusic_library_corpus_artists"	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"MUSIC_PAGE_TYPE_LIBRARY_ARTIST"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"application/vnd.apple.mpegurl"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"https://youtube.com/watch?v="	app/src/main/kotlin/com/metrolist/music/utils/PlaylistExporter.kt
+"google/gemini-2.5-flash-lite"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"selectActiveIdentityEndpoint"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"MUSIC_PAGE_TYPE_USER_CHANNEL"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"music/get_search_suggestions"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"https://beta.music.apple.com"	app/src/main/kotlin/com/metrolist/paxsenix/Paxsenix.kt
+"application/vnd.github+json"	app/src/main/kotlin/com/metrolist/music/eq/data/GitHubAutoEqSearch.kt
+"PRAGMA synchronous = NORMAL"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"text/comma-separated-values"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/BackupAndRestore.kt
+"activeAccountHeaderRenderer"	app/src/main/kotlin/com/metrolist/music/viewmodels/BackupRestoreViewModel.kt
+"FEmusic_new_releases_albums"	innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt
+"PRAGMA wal_checkpoint(FULL)"	app/src/main/kotlin/com/metrolist/music/db/DatabaseDao.kt
+"https://lrclib.net/api/get/"	app/src/main/kotlin/com/metrolist/music/lyrics/ZemerLyricsProvider.kt
+"raw.githubusercontent.com"	src/commonMain/kotlin/com/metrolist/innertubex/cipher/RemotePlayerConfigStore.kt
+"nextRadioContinuationData"	innertube/src/main/kotlin/com/metrolist/innertube/models/Continuation.kt
+"https://music.youtube.com"	app/src/main/kotlin/com/metrolist/music/ui/screens/LoginScreen.kt
+"MUSIC_PAGE_TYPE_AUDIOBOOK"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"https://music.apple.com/"	app/src/main/kotlin/com/metrolist/paxsenix/Paxsenix.kt
+"continuationItemRenderer"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeDataPage.kt
+"application/octet-stream"	app/src/main/kotlin/com/metrolist/music/ui/menu/PlaylistScreenMenus.kt
+"FEmusic_moods_and_genres"	app/src/main/kotlin/com/metrolist/music/ui/screens/HomeScreen.kt
+"subscription/unsubscribe"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"artist_name_aliases.json"	app/src/main/kotlin/com/metrolist/music/utils/ArtistNameAliases.kt
+"X-YouTube-Client-Version"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"MUSIC_PAGE_TYPE_PLAYLIST"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"ACTION_MOVE_VIDEO_BEFORE"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"movedSetVideoIdSuccessor"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"ACTION_SET_PLAYLIST_NAME"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"https://www.youtube.com"	app/src/main/kotlin/com/metrolist/music/utils/potoken/PoTokenWebView.kt
+"microformatDataRenderer"	src/commonTest/kotlin/com/metrolist/innertubex/models/response/BrowseResponseTest.kt
+"settings.preferences_pb"	app/src/main/kotlin/com/metrolist/music/viewmodels/BackupRestoreViewModel.kt
+"https://music.apple.com"	app/src/main/kotlin/com/metrolist/paxsenix/Paxsenix.kt
+"FEmusic_liked_playlists"	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"Español (Latinoamérica)"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"SELECT * FROM playlist"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"navigation/resolve_url"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"subscription/subscribe"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"X-Goog-Upload-Protocol"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"MUSIC_PAGE_TYPE_ARTIST"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"mistral-medium-latest"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"account/accounts_list"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"videostatsPlaybackUrl"	innertube/src/main/kotlin/com/metrolist/innertube/models/response/PlayerResponse.kt
+"application/x-mpegurl"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"application/x-mpegURL"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Media.kt
+"X-YouTube-Client-Name"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"X-Goog-Upload-Command"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"MUSIC_PAGE_TYPE_ALBUM"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"additionalProperties"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+"SELECT * FROM artist"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"nextContinuationData"	innertube/src/main/kotlin/com/metrolist/innertube/models/Continuation.kt
+"continuationEndpoint"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeDataPage.kt
+"mistral-large-latest"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"mistral-small-latest"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"account/account_menu"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"MUSIC_EXPLICIT_BADGE"	innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt
+"browse/edit_playlist"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"MUSIC_VIDEO_TYPE_ATV"	innertube/src/main/kotlin/com/metrolist/innertube/models/Endpoint.kt
+"X-Goog-Upload-Offset"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"FEmusic_liked_videos"	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"FEmusic_liked_albums"	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"perceptualLoudnessDb"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"continuationCommand"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeDataPage.kt
+"android.resource://"	app/src/main/kotlin/com/metrolist/music/ui/screens/wrapped/WrappedAudioService.kt
+"recognition_history"	app/src/main/kotlin/com/metrolist/music/db/entities/RecognitionHistory.kt
+"gemini-flash-latest"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"mistral-tiny-latest"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"subscriberCountText"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeDataPage.kt
+"itemSectionRenderer"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeDataPage.kt
+"Proxy-Authorization"	app/src/main/kotlin/com/metrolist/music/playback/DownloadUtil.kt
+"America/Los_Angeles"	app/src/main/kotlin/com/metrolist/shazamkit/Shazam.kt
+"preserve_formatting"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"REMOVE_FROM_HISTORY"	innertube/src/main/kotlin/com/metrolist/innertube/pages/HistoryPage.kt
+"ACTION_REMOVE_VIDEO"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"libraryRemoveToken"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"episodes for later"	app/src/main/kotlin/com/metrolist/music/ui/screens/HomeScreen.kt
+"navigationEndpoint"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeDataPage.kt
+"accountSigninToken"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"#EXT-X-STREAM-INF:"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Hls.kt
+"Português (Brasil)"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"/proc/self/cmdline"	app/src/main/kotlin/com/metrolist/music/App.kt
+" ParametricEQ.txt"	app/src/main/kotlin/com/metrolist/music/eq/data/GitHubAutoEqSearch.kt
+"music.youtube.com"	app/src/main/kotlin/com/metrolist/music/ui/screens/LoginScreen.kt
+"AES/GCM/NoPadding"	app/src/main/kotlin/com/metrolist/music/discord/DiscordTokenStore.kt
+"X-Goog-Upload-URL"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"RealityDevice17,1"	src/commonMain/kotlin/com/metrolist/innertubex/models/YouTubeClient.kt
+"%d:%02d:%02d:%02d"	app/src/main/kotlin/com/metrolist/music/utils/StringUtils.kt
+"gemini-pro-latest"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"playlist_song_map"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"X-Goog-Visitor-Id"	harness/src/main/kotlin/com/metrolist/innertubex/harness/HarnessTokenProvider.kt
+"__Secure-3PAPISID"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"__Secure-1PAPISID"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"playabilityStatus"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"Français (Canada)"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"application/json"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"android_metadata"	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"1.20260707.12.00"	src/commonMain/kotlin/com/metrolist/innertubex/models/YouTubeClient.kt
+"playbackTracking"	innertube/src/main/kotlin/com/metrolist/innertube/InnerTube.kt
+"HTML5_PREF_WANTS"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"https?://[^\\\\s]+"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"album_artist_map"	app/src/main/kotlin/com/metrolist/music/db/entities/AlbumArtistMap.kt
+"isPodcastChannel"	app/src/main/kotlin/com/metrolist/music/db/entities/Album.kt
+"0123456789ABCDEF"	src/commonMain/kotlin/com/metrolist/innertubex/utils/QueryEncoding.kt
+"upload, finalize"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"Bahasa Indonesia"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"America/New_York"	app/src/main/kotlin/com/metrolist/shazamkit/Shazam.kt
+"Content-Language"	app/src/main/kotlin/com/metrolist/shazamkit/Shazam.kt
+"ACTION_ADD_VIDEO"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"Español (España)"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"Accept-Language"	app/src/main/kotlin/com/metrolist/paxsenix/Paxsenix.kt
+"libraryAddToken"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"listen_together"	app/src/main/kotlin/com/metrolist/music/ui/screens/Screens.kt
+"www.youtube.com"	src/commonMain/kotlin/com/metrolist/innertubex/Captions.kt
+"playbackContext"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"sqlite_sequence"	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"audio/x-mpegurl"	app/src/main/kotlin/com/metrolist/music/ui/menu/AlbumMenu.kt
+"application/csv"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/BackupAndRestore.kt
+"AndroidKeyStore"	app/src/main/kotlin/com/metrolist/music/discord/DiscordTokenStore.kt
+"supportedTokens"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"datasyncIdToken"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"playlist/create"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"playlist/delete"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"like/removelike"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"FEmusic_history"	innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt
+"yyyyMMdd_HHmmss"	app/src/main/kotlin/com/metrolist/music/ui/screens/CrashActivity.kt
+"song_artist_map"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"responseContext"	src/commonTest/kotlin/com/metrolist/innertubex/models/response/BrowseResponseTest.kt
+"X-Goog-AuthUser"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"googlevideo.com"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Hls.kt
+"response_format"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+"DeepL-Auth-Key "	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"BOOKMARK_BORDER"	innertube/src/main/kotlin/com/metrolist/innertube/pages/PageHelper.kt
+"adaptiveFormats"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"audioSampleRate"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"Bahasa Malaysia"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"uploadEntityId"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"contentCheckOk"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"%02d:%02d:%02d"	app/src/main/kotlin/com/metrolist/music/ui/component/TimeTransfer.kt
+"secondSubtitle"	innertube/src/main/kotlin/com/metrolist/innertube/models/MusicMultiRowListItemRenderer.kt
+"yyyyMMddHHmmss"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/BackupAndRestore.kt
+"lastUpdateTime"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"FEmusic_charts"	innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt
+"client_version"	app/src/main/kotlin/com/metrolist/music/discord/DiscordSuperProperties.kt
+"Content-Length"	app/src/main/kotlin/com/metrolist/music/playback/DownloadUtil.kt
+"romanizeLyrics"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"search_history"	app/src/main/kotlin/com/metrolist/music/db/entities/SearchHistory.kt
+"/v2/lyrics/get"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsPlusProvider.kt
+", visitorData="	app/src/main/kotlin/com/metrolist/music/ui/screens/LoginScreen.kt
+"java.io.tmpdir"	innertube/src/main/kotlin/com/metrolist/innertube/InnerTube.kt
+"api.openai.com"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+"LIBRARY_REMOVE"	innertube/src/main/kotlin/com/metrolist/innertube/pages/PageHelper.kt
+"removedVideoId"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"clientVersion"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"auto_playlist"	app/src/main/kotlin/com/metrolist/music/ui/menu/PlaylistScreenMenus.kt
+"Authorization"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"m.youtube.com"	src/commonMain/kotlin/com/metrolist/innertubex/Captions.kt
+"contentLength"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+", durationMs="	src/commonMain/kotlin/com/metrolist/innertubex/Captions.kt
+"Content-Range"	app/src/main/kotlin/com/metrolist/music/playback/DownloadUtil.kt
+", playlistId="	app/src/main/kotlin/com/metrolist/music/utils/SyncUtils.kt
+"manifest.json"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Main.kt
+"channelHandle"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"watchEndpoint"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"accountByline"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"Cache-Control"	innertube/src/main/kotlin/com/metrolist/innertube/InnerTube.kt
+"Better Lyrics"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/ContentSettings.kt
+"YouTube Music"	app/src/main/kotlin/com/metrolist/music/lyrics/YouTubeLyricsProvider.kt
+"Europe/London"	app/src/main/kotlin/com/metrolist/shazamkit/Shazam.kt
+"LIBRARY_SAVED"	innertube/src/main/kotlin/com/metrolist/innertube/pages/PageHelper.kt
+"streamingData"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"continuation"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"thumbnailUrl"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"%d:%02d:%02d"	app/src/main/kotlin/com/metrolist/music/utils/StringUtils.kt
+", channelId="	app/src/main/kotlin/com/metrolist/music/viewmodels/ArtistViewModel.kt
+"Content-Type"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"IOS_PRODUCER"	src/commonMain/kotlin/com/metrolist/innertubex/extraction/strategy/PlaybackClientCatalog.kt
+"18.3.2.22D82"	src/commonMain/kotlin/com/metrolist/innertubex/models/YouTubeClient.kt
+"bookmarkedAt"	app/src/main/kotlin/com/metrolist/music/db/entities/Album.kt
+"accountPhoto"	app/src/main/kotlin/com/metrolist/music/viewmodels/BackupRestoreViewModel.kt
+"like/dislike"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+", duration: "	app/src/main/kotlin/com/metrolist/music/listentogether/ListenTogetherManager.kt
+", isEpisode="	app/src/main/kotlin/com/metrolist/music/viewmodels/OnlinePlaylistViewModel.kt
+"isDownloaded"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+", thumbnail="	innertube/src/main/kotlin/com/metrolist/innertube/pages/HomePage.kt
+"?recursive=1"	app/src/main/kotlin/com/metrolist/music/eq/data/GitHubAutoEqSearch.kt
+"BetterLyrics"	app/src/main/kotlin/com/metrolist/music/betterlyrics/BetterLyrics.kt
+"Europe/Paris"	app/src/main/kotlin/com/metrolist/shazamkit/Shazam.kt
+"HTTP-Referer"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+"translations"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"audioQuality"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"addedVideoId"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"playlistName"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"FEmusic_home"	innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt
+"English (UK)"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"English (US)"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"visitorData"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"recognition"	app/src/main/kotlin/com/metrolist/music/MainActivity.kt
+"Retry-After"	app/src/main/kotlin/com/metrolist/music/discord/DiscordGateway.kt
+"youtube.com"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Hls.kt
+"racyCheckOk"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"contentType"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+", browseId="	innertube/src/main/kotlin/com/metrolist/innertube/pages/HomePage.kt
+"unreachable"	harness/src/main/kotlin/com/metrolist/innertubex/harness/HarnessTokenProvider.kt
+", channels="	app/src/main/kotlin/com/metrolist/music/eq/audio/CustomEqualizerAudioProcessor.kt
+", segments="	src/commonMain/kotlin/com/metrolist/innertubex/sabr/SabrAudioStream.kt
+"artist_name"	app/src/main/kotlin/com/metrolist/lrclib/LrcLib.kt
+"unsupported"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Main.kt
+" featuring "	app/src/main/kotlin/com/metrolist/lrclib/LrcLib.kt
+", uploaded="	src/commonMain/kotlin/com/metrolist/innertubex/extraction/ExtractionModels.kt
+"json_schema"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+"description"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+"26.5.23O471"	src/commonMain/kotlin/com/metrolist/innertubex/models/YouTubeClient.kt
+"accountName"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"accountItem"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"pageIdToken"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"about:blank"	app/src/main/kotlin/com/metrolist/music/utils/potoken/PoTokenWebView.kt
+"prettyPrint"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"Slovenščina"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+", encoding="	app/src/main/kotlin/com/metrolist/music/eq/audio/CustomEqualizerAudioProcessor.kt
+"lyricOffset"	app/src/main/kotlin/com/metrolist/music/betterlyrics/TTMLParser.kt
+"Mozilla/5.0"	src/commonMain/kotlin/com/metrolist/innertubex/models/YouTubeClient.kt
+"geolocation"	app/src/main/kotlin/com/metrolist/shazamkit/models/ShazamModels.kt
+", duration="	src/commonMain/kotlin/com/metrolist/innertubex/sabr/SabrAudioStream.kt
+", episodes="	innertube/src/main/kotlin/com/metrolist/innertube/pages/HomePage.kt
+"temperature"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+"target_lang"	app/src/main/kotlin/com/metrolist/music/api/DeepLService.kt
+"LIBRARY_ADD"	innertube/src/main/kotlin/com/metrolist/innertube/pages/PageHelper.kt
+"#EXT-X-MAP:"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Hls.kt
+"arranged by"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsUtils.kt
+"clientName"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"OpenRouter"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsTranslationHelper.kt
+"Perplexity"	app/src/main/kotlin/com/metrolist/music/ui/screens/settings/AiSettings.kt
+"properties"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+"playlistId"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"User-Agent"	app/src/main/kotlin/com/metrolist/music/betterlyrics/BetterLyrics.kt
+"downloaded"	app/src/main/kotlin/com/metrolist/music/ui/screens/playlist/AutoPlaylistScreen.kt
+"video/mp2t"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"text/plain"	app/src/main/kotlin/com/metrolist/music/ui/component/LyricsComponents.kt
+"setVideoId"	src/commonMain/kotlin/com/metrolist/innertubex/models/body/EditPlaylistBody.kt
+"isEditable"	app/src/main/kotlin/com/metrolist/music/db/entities/PlaylistEntity.kt
+"audio/flac"	app/src/main/kotlin/com/metrolist/music/ui/screens/library/LibrarySongsScreen.kt
+"repeatMode"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"session_id"	app/src/main/kotlin/com/metrolist/music/discord/DiscordGateway.kt
+"artistName"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"background"	app/src/main/kotlin/com/metrolist/music/ui/component/NewMenuComponents.kt
+"track_name"	app/src/main/kotlin/com/metrolist/lrclib/LrcLib.kt
+"album_name"	app/src/main/kotlin/com/metrolist/lrclib/LrcLib.kt
+"thumbnails"	app/src/main/kotlin/com/metrolist/music/viewmodels/BackupRestoreViewModel.kt
+"audio/webm"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"audio/mpeg"	app/src/main/kotlin/com/metrolist/music/ui/screens/library/LibrarySongsScreen.kt
+"iPhone16,2"	src/commonMain/kotlin/com/metrolist/innertubex/models/YouTubeClient.kt
+"isUploaded"	app/src/main/kotlin/com/metrolist/music/db/MusicDatabase.kt
+"isSelected"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"os_version"	app/src/main/kotlin/com/metrolist/music/discord/DiscordSuperProperties.kt
+"UNPLAYABLE"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Capture.kt
+"Azərbaycan"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"Nederlands"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"Македонски"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"Slovenčina"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"Українська"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"Tiếng Việt"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"video/webm"	src/commonMain/kotlin/com/metrolist/innertubex/extraction/FormatSelectors.kt
+"totalCount"	src/commonMain/kotlin/com/metrolist/innertubex/extraction/InnerTubeExtractor.kt
+"LyricsPlus"	app/src/main/kotlin/com/metrolist/music/lyrics/LyricsHelper.kt
+"Asia/Tokyo"	app/src/main/kotlin/com/metrolist/shazamkit/Shazam.kt
+"coverarthq"	app/src/main/kotlin/com/metrolist/shazamkit/models/ShazamModels.kt
+"simpleText"	innertube/src/main/kotlin/com/metrolist/innertube/models/YouTubeAccount.kt
+"{language}"	src/commonMain/kotlin/com/metrolist/innertubex/InnerTube.kt
+"max_tokens"	app/src/main/kotlin/com/metrolist/music/api/OpenRouterService.kt
+", message="	app/src/main/kotlin/com/metrolist/lastfm/LastFM.kt
+"RESOLUTION"	harness/src/main/kotlin/com/metrolist/innertubex/harness/Hls.kt
+"dataSyncId"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt
+"Қазақ Тілі"	app/src/main/kotlin/com/metrolist/music/constants/PreferenceKeys.kt

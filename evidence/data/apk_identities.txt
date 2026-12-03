@@ -1,0 +1,17 @@
+# APK identities (generated with shasum, aapt and apksigner from Android build-tools 36.0.0)
+
+## Auvalys-5.0.0.apk
+sha256: 5b1b9bffd07b075cfb045c0cb9c201646890031817c5af5d6e80fa95250dc3c9
+size_bytes: 62394444
+package: name='com.auvalys.music' versionCode='500' versionName='5.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+application-label:'Auvalys'
+Signer #1 certificate DN: CN=Auvalys, OU=Android, O=DAPZ.DEV, C=ID
+Signer #1 certificate SHA-256 digest: db7a6127e54a885e671b2462a4dad85b383c4aeb12ffd0c7c6068e824ee93443
+
+## auralys.4.1.0.final.apk
+sha256: 011479a95386ad048368682c088bc13960851d8efc10f3cc5124818fdbf34e43
+size_bytes: 36015514
+package: name='com.auralyst.app' versionCode='410' versionName='4.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+application-label:'Auralys'
+Signer #1 certificate DN: CN=DAPZ.DEV, OU=Auralys, O=Auralys, L=Indonesia, C=ID
+Signer #1 certificate SHA-256 digest: 69813447218e99cea3ab2fc71224364847e52fc9419ae4d7a6fec3c8c64cc09f

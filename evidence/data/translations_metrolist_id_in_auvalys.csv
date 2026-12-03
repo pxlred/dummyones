@@ -1,0 +1,25 @@
+metrolist_key,auvalys_key,indonesian_text
+ai_error_no_lyrics,lyrics_translate_no_lyrics,Tidak ada lirik untuk diterjemahkan
+eq_download_db,sound_eq_autoeq_download,Unduh database AutoEQ (17 MB)
+hide_explicit,explore_set_hide_explicit,Sembunyikan konten eksplisit
+youtube_url_column,backup_csv_url_col,Kolom URL YouTube (opsional)
+hide_youtube_shorts,explore_set_hide_shorts,Sembunyikan YouTube Shorts
+error_no_internet_connection,lyrics_offline,Tidak ada koneksi internet
+restore_failed,backup_restore_failed,Gagal memulihkan cadangan
+show_artist_description,explore_set_artist_description,Tampilkan deskripsi artis
+clear_recognition_history,recognition_clear_all,Hapus riwayat pengenalan
+sleep_timer_weekdays_weekends,playback_sleep_schedule_week,Hari kerja / Akhir pekan
+clear_search_history,you_clear_search,Hapus riwayat pencarian
+hide_video_songs,explore_set_hide_video,Sembunyikan video musik
+show_less,spec_show_less,Tampilkan lebih sedikit
+pause_search_history,you_pause_search,Jeda riwayat pencarian
+backup_create_failed,backup_failed,Gagal membuat cadangan
+share_as_image,lyrics_share_image,Bagikan sebagai gambar
+show_more,spec_show_more,Tampilkan lebih banyak
+daily_discover_sounds_like,home_reason_sounds_like,Terdengar seperti %1$s
+playlist_synced,menus_msg_synced,Playlist disinkronkan
+lyrics_not_found,lyrics_not_found,Lirik tidak ditemukan
+crash_share_title,look_crash_chooser,Bagikan laporan crash
+share_as_text,lyrics_share_text,Bagikan sebagai teks
+daily_discover_for_fans_of,home_reason_fans,Untuk penggemar %1$s
+downloaded_episodes,library_downloaded_episodes,Episode yang diunduh

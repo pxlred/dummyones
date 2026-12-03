@@ -1,0 +1,72 @@
+lang,auralys_key,auvalys_key,key_origin,text
+en,acct_pitch_ytm,account_pitch,auralys,Sync your library and playlists
+en,auralys_import_done,imports_done_line,auralys,Playlist “%1$s” created with %2$d songs.
+en,auralys_import_error_no_matches,imports_error_none,auralys,None of the songs were found on YouTube Music.
+en,auralys_import_matching,backup_finding,auralys,Finding songs on YouTube Music…
+en,daily_discover_because_you_listen_to,home_reason_because,metrolist,Because you listen to %1$s
+en,dynamic_island_content_cover_title,island_content_title,auralys,Cover and scrolling title
+en,dynamic_island_layout_card_desc,island_layout_card_desc,auralys,"Cover on the left, controls below"
+en,dynamic_island_lyric_camera,island_fit_camera,auralys,Fit the lyrics around the camera
+en,dynamic_island_show_progress_desc,island_show_progress_sub,auralys,With elapsed and remaining time
+en,eq_download_db,sound_eq_autoeq_download,metrolist,Download AutoEQ database (17 MB)
+en,eq_section_profiles,sound_eq_profiles,auralys,Headphone and file profiles
+en,player_mini_lyric,lyrics_small_line,auralys,Small lyric line in the player
+en,remember_shuffle_and_repeat,playback_remember_shuffle_repeat,metrolist,Remember shuffle and repeat
+en,search_yt_music,search_hint_youtube,metrolist,"Search songs, albums, artists…"
+en,spotify_canvas_connect_hint,canvas_spotify_hint,auralys,Connect Spotify in the You tab
+en,spotify_canvas_title,canvas_spotify,auralys,Animated covers from Spotify
+en,spotify_not_found,spotify_row_not_found,auralys,Not found on YouTube Music
+en,sync_pc_err_pc,sync_fail_pc,auralys,The PC reported a problem: %1$s
+en,sync_pc_save_backup,sync_backup_save_copy,auralys,Save a copy of the backup
+en,sync_pc_scan_prompt,sync_scan_prompt,auralys,Point the camera at the QR code on the PC screen
+en,welcome_login,start_welcome_sign_in,auralys,Sign in with YouTube Music
+en,youtube_url_column,backup_csv_url_col,metrolist,YouTube URL column (optional)
+id,acct_pitch_ytm,account_pitch,auralys,Sinkronkan pustaka dan playlist
+id,ai_error_no_lyrics,lyrics_translate_no_lyrics,metrolist,Tidak ada lirik untuk diterjemahkan
+id,ai_provider_google_label,lyrics_tr_google_name,auralys,Google Terjemahan (gratis)
+id,alarm_exact_permission_title,playback_alarm_exact,metrolist,Izinkan alarm tepat waktu
+id,auralys_autoplay_no_repeat,playback_autoplay_no_repeat,auralys,Putar otomatis tanpa lagu berulang
+id,auralys_import_done,imports_done_line,auralys,Playlist “%1$s” dibuat dengan %2$d lagu.
+id,auralys_import_error_empty,imports_error_empty,auralys,Tidak ada lagu di playlist ini.
+id,auralys_import_error_invalid,imports_error_link,auralys,Tautan tidak dikenali. Gunakan tautan playlist atau album publik.
+id,auralys_import_error_no_matches,imports_error_none,auralys,Tidak ada lagu yang ditemukan di YouTube Music.
+id,auralys_import_matching,backup_finding,auralys,Mencari lagu di YouTube Music…
+id,auralys_lyrics_auto_nothing,lyrics_no_other_match,auralys,Tidak ada lirik lain yang cocok
+id,auralys_queue_remove_played,look_queue_remove_played,auralys,Hapus lagu yang sudah diputar
+id,aw_config_show_skip,widget_show_prev_next,auralys,Tampilkan tombol sebelumnya dan berikutnya
+id,clear_recognition_history_confirm,recognition_clear_confirm,metrolist,Hapus semua riwayat pengenalan?
+id,clear_search_history_confirm,you_clear_search_question,metrolist,Hapus semua riwayat pencarian?
+id,daily_discover_because_you_listen_to,home_reason_because,metrolist,Karena kamu mendengarkan %1$s
+id,dynamic_island_accent_color_desc,island_accent_suffix,auralys,"Equalizer, bilah progres, dan pendar"
+id,dynamic_island_content_cover_title,island_content_title,auralys,Sampul dan judul bergulir
+id,dynamic_island_layout_card_desc,island_layout_card_desc,auralys,"Sampul di kiri, kontrol di bawah"
+id,dynamic_island_lyric_camera,island_fit_camera,auralys,Sesuaikan lirik dengan kamera
+id,eq_download_db,sound_eq_autoeq_download,metrolist,Unduh database AutoEQ (17 MB)
+id,eq_headroom,sound_eq_preamp_note,auralys,Volume turun %1$s dB agar suara tidak pecah
+id,eq_section_profiles,sound_eq_profiles,auralys,Profil headphone dan file
+id,error_no_internet_connection,lyrics_offline,metrolist,Tidak ada koneksi internet
+id,hide_explicit,explore_set_hide_explicit,metrolist,Sembunyikan konten eksplisit
+id,hide_youtube_shorts,explore_set_hide_shorts,metrolist,Sembunyikan YouTube Shorts
+id,hub_search_empty,parity_search_none,auralys,Tidak ada pengaturan yang cocok
+id,hub_search_empty_hint,parity_search_none_hint,auralys,"Coba kata lain, misalnya “lirik” atau “cache”."
+id,keep_playing_on_focus_loss,playback_keep_playing_games,auralys,Tetap putar saat bermain game
+id,lock_lyrics_permission_ok,lyrics_lock_permission_hint,auralys,"Jika tidak muncul, izinkan ""Tampilkan di layar kunci"" di Info aplikasi."
+id,lock_lyrics_swipe,lyrics_lock_swipe,auralys,Geser ke atas untuk membuka
+id,login_offline_message,account_offline_text,auralys,"Periksa koneksi internet, lalu coba lagi."
+id,poster_leave_text,poster_leave_text,auralys,Perubahan belum disimpan.
+id,restore_failed,backup_restore_failed,metrolist,Gagal memulihkan cadangan
+id,resume_on_bluetooth_connect,playback_resume_bluetooth,metrolist,Lanjutkan saat Bluetooth tersambung
+id,show_artist_description,explore_set_artist_description,metrolist,Tampilkan deskripsi artis
+id,spotify_canvas_connect_hint,canvas_spotify_hint,auralys,Hubungkan Spotify di tab Kamu
+id,spotify_canvas_title,canvas_spotify,auralys,Sampul animasi dari Spotify
+id,spotify_disconnect_message,spotify_disconnect_text,auralys,Playlist Spotify tidak lagi tampil di Pustaka. Playlist yang sudah disimpan tetap ada.
+id,spotify_matching,spotify_matching,auralys,Mencocokkan %1$d dari %2$d
+id,stop_music_on_task_clear,playback_stop_on_task_clear,metrolist,Hentikan musik saat aplikasi ditutup
+id,sync_pc_backup_save_failed,sync_backup_save_failed,auralys,Salinan cadangan gagal disimpan
+id,sync_pc_backup_saved,sync_backup_saved,auralys,Salinan cadangan tersimpan
+id,sync_pc_err_pc,sync_fail_pc,auralys,PC melaporkan masalah: %1$s
+id,sync_pc_scan_prompt,sync_scan_prompt,auralys,Arahkan kamera ke kode QR di layar PC
+id,sync_pc_step_applying,sync_step_merging,auralys,Menggabungkan data dari PC…
+id,sync_pc_step_backup,sync_step_backup,auralys,Membuat cadangan pengaman…
+id,welcome_login,start_welcome_sign_in,auralys,Masuk dengan YouTube Music
+id,youtube_url_column,backup_csv_url_col,metrolist,Kolom URL YouTube (opsional)
