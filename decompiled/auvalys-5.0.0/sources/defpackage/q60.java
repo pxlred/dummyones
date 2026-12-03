@@ -1,0 +1,169 @@
+package defpackage;
+
+/* compiled from: r8-map-id-991fac5d3ecb6e2347fc7e8e23260e613fa82f49bbaf130099b4d4dee654f346 */
+/* loaded from: classes.dex */
+public final class q60 extends vt8 implements v13 {
+    public final /* synthetic */ byte i0;
+    public boolean j0;
+    public final /* synthetic */ um k0;
+    public final /* synthetic */ zq5 l0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ q60(um umVar, zq5 zq5Var, ek1 ek1Var, byte b) {
+        super(2, ek1Var);
+        this.i0 = b;
+        this.k0 = umVar;
+        this.l0 = zq5Var;
+    }
+
+    @Override // defpackage.v13
+    public final Object l(Object obj, Object obj2) {
+        byte b = this.i0;
+        dj9 dj9Var = dj9.a;
+        im1 im1Var = (im1) obj;
+        ek1 ek1Var = (ek1) obj2;
+        switch (b) {
+        }
+        return ((q60) o(ek1Var, im1Var)).q(dj9Var);
+    }
+
+    @Override // defpackage.t90
+    public final ek1 o(ek1 ek1Var, Object obj) {
+        byte b = this.i0;
+        zq5 zq5Var = this.l0;
+        um umVar = this.k0;
+        switch (b) {
+            case 0:
+                return new q60(umVar, zq5Var, ek1Var, (byte) 0);
+            case 1:
+                return new q60(umVar, zq5Var, ek1Var, (byte) 1);
+            case 2:
+                return new q60(umVar, zq5Var, ek1Var, (byte) 2);
+            case 3:
+                return new q60(umVar, zq5Var, ek1Var, (byte) 3);
+            case 4:
+                return new q60(umVar, zq5Var, ek1Var, (byte) 4);
+            default:
+                return new q60(umVar, zq5Var, ek1Var, (byte) 5);
+        }
+    }
+
+    @Override // defpackage.t90
+    public final Object q(Object obj) {
+        byte b = this.i0;
+        dj9 dj9Var = dj9.a;
+        zq5 zq5Var = this.l0;
+        jm1 jm1Var = jm1.X;
+        switch (b) {
+            case 0:
+                boolean z = this.j0;
+                if (!z) {
+                    x32.R(obj);
+                    Float f = new Float(0.0f);
+                    e86 e86Var = po6.a;
+                    zg9 zg9VarH0 = rw.h0(130, 0, null, 6);
+                    this.j0 = true;
+                    if (um.b(this.k0, f, zg9VarH0, null, null, this, 12) == jm1Var) {
+                        return jm1Var;
+                    }
+                } else {
+                    if (!z) {
+                        qi0.p("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    x32.R(obj);
+                }
+                ((f13) zq5Var.getValue()).a();
+                return dj9Var;
+            case 1:
+                boolean z2 = this.j0;
+                if (!z2) {
+                    x32.R(obj);
+                    Float f2 = new Float(0.0f);
+                    e86 e86Var2 = po6.a;
+                    zg9 zg9VarH02 = rw.h0(130, 0, null, 6);
+                    this.j0 = true;
+                    if (um.b(this.k0, f2, zg9VarH02, null, null, this, 12) == jm1Var) {
+                        return jm1Var;
+                    }
+                } else {
+                    if (!z2) {
+                        qi0.p("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    x32.R(obj);
+                }
+                ((f13) zq5Var.getValue()).a();
+                return dj9Var;
+            case 2:
+                boolean z3 = this.j0;
+                if (!z3) {
+                    x32.R(obj);
+                    Float f3 = new Float(0.0f);
+                    e86 e86Var3 = po6.a;
+                    zg9 zg9VarH03 = rw.h0(130, 0, null, 6);
+                    this.j0 = true;
+                    if (um.b(this.k0, f3, zg9VarH03, null, null, this, 12) == jm1Var) {
+                        return jm1Var;
+                    }
+                } else {
+                    if (!z3) {
+                        qi0.p("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    x32.R(obj);
+                }
+                ((f13) zq5Var.getValue()).a();
+                return dj9Var;
+            case 3:
+                boolean z4 = this.j0;
+                if (z4) {
+                    if (z4) {
+                        x32.R(obj);
+                        return dj9Var;
+                    }
+                    qi0.p("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                x32.R(obj);
+                Float f4 = new Float(((Boolean) zq5Var.getValue()).booleanValue() ? 0.935f : 0.985f);
+                li8 li8VarF0 = rw.f0(0.6f, 900.0f, null, 4);
+                this.j0 = true;
+                return um.b(this.k0, f4, li8VarF0, null, null, this, 12) == jm1Var ? jm1Var : dj9Var;
+            case 4:
+                boolean z5 = this.j0;
+                if (z5) {
+                    if (z5) {
+                        x32.R(obj);
+                        return dj9Var;
+                    }
+                    qi0.p("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                x32.R(obj);
+                Float f5 = new Float(1.0f);
+                li8 li8VarF02 = rw.f0(((Boolean) zq5Var.getValue()).booleanValue() ? 0.32f : 0.55f, 500.0f, null, 4);
+                this.j0 = true;
+                return um.b(this.k0, f5, li8VarF02, null, null, this, 12) == jm1Var ? jm1Var : dj9Var;
+            default:
+                boolean z6 = this.j0;
+                if (!z6) {
+                    x32.R(obj);
+                    Float f6 = new Float(0.0f);
+                    li8 li8VarF03 = rw.f0(0.8f, 500.0f, null, 4);
+                    this.j0 = true;
+                    if (um.b(this.k0, f6, li8VarF03, null, null, this, 12) == jm1Var) {
+                        return jm1Var;
+                    }
+                } else {
+                    if (!z6) {
+                        qi0.p("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    x32.R(obj);
+                }
+                zq5Var.setValue(Boolean.FALSE);
+                return dj9Var;
+        }
+    }
+}

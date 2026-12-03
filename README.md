@@ -1,6 +1,6 @@
 # Auvalys GPL Analysis
 
-**Page:** https://realidkroo-pixel.github.io/dummyones/ (English / Bahasa Indonesia)
+**Page:** https://pxlred.github.io/dummyones/ (English / Bahasa Indonesia)
 
 > **Made with AI assistance.** This analysis was carried out with the help of Claude, an AI model made by Anthropic, at the request of the repository owner. AI can make mistakes: every finding links to the data and scripts in this repository so you can check it. Not legal advice.
 >
@@ -33,7 +33,9 @@ Pengembang Auvalys (DAPZ.DEV) menyatakan aplikasinya "ga dari base manapun". Kod
 | `evidence/screenshots/` | Metrolist vs Auvalys screen pairs |
 | `evidence/excerpts/` | Side-by-side code excerpts (Metrolist, Auralys, decompiled Auvalys) |
 | `evidence/data/` | Hashes, certificates, commit list and every comparison result (`summary.json` has the headline numbers) |
-| `scripts/` | `reproduce.sh` and `compare.py` to regenerate `evidence/data/` |
+| `apk/` | The two analyzed APKs (hashes in `evidence/data/apk_identities.txt`) |
+| `decompiled/` | Full jadx output of Auvalys 5.0.0 and Auralys 4.1.0 (native `.so` libraries omitted; they are inside the APKs) |
+| `scripts/` | `reproduce.sh` and `compare.py` regenerate `evidence/data/`; `build_code_compare.py` rebuilds the exact code comparison on the page |
 
 ## Reproduce
 
@@ -41,7 +43,13 @@ Pengembang Auvalys (DAPZ.DEV) menyatakan aplikasinya "ga dari base manapun". Kod
 scripts/reproduce.sh /path/to/Auvalys-5.0.0.apk [/path/to/auralys.4.1.0.final.apk]
 ```
 
-The APKs and full decompiled sources are not redistributed here. Check your copy against the SHA-256 hashes in `evidence/data/apk_identities.txt`.
+The APKs are in `apk/` and their decompiled code in `decompiled/`. If you use your own copy of an APK, check it against the SHA-256 hashes in `evidence/data/apk_identities.txt`.
+
+## Who are you? / Anda siapa?
+
+- **Metrolist developers:** you hold the copyright and are the only ones who can enforce GPL-3.0. Everything needed to verify is here.
+- **Auvalys / Auralys developer:** publishing the complete source of every distributed version under GPL-3.0, with Metrolist credited, resolves this. Corrections are welcome via issues.
+- **Auvalys users:** consider open alternatives, in this order: 1. [Metrolist](https://github.com/MetrolistGroup/Metrolist), 2. [BitChord](https://github.com/kushagrasinghx/BitChord), 3. the official [YouTube Music](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) app.
 
 ## Corrections
 

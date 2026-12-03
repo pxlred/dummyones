@@ -1,0 +1,24 @@
+package defpackage;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-991fac5d3ecb6e2347fc7e8e23260e613fa82f49bbaf130099b4d4dee654f346 */
+/* loaded from: classes.dex */
+public final class d84 {
+    public static final d84 X;
+    public static final /* synthetic */ d84[] Y;
+
+    static {
+        d84 d84Var = new d84("Horizontal", 0);
+        X = d84Var;
+        Y = new d84[]{d84Var, new d84("Vertical", 1)};
+    }
+
+    public static d84 valueOf(String str) {
+        return (d84) Enum.valueOf(d84.class, str);
+    }
+
+    public static d84[] values() {
+        return (d84[]) Y.clone();
+    }
+}

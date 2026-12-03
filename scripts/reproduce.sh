@@ -4,8 +4,8 @@
 # Usage:  scripts/reproduce.sh /path/to/Auvalys-5.0.0.apk [/path/to/auralys.4.1.0.final.apk]
 #
 # Needs: git, java 17+, python3, curl, unzip. Optional: Android build-tools (aapt, apksigner)
-# for apk_identities.txt. The APKs are not redistributed here; compare their SHA-256 with
-# evidence/data/apk_identities.txt before running.
+# for apk_identities.txt. The analyzed APKs are in apk/; if you use another copy, compare
+# its SHA-256 with evidence/data/apk_identities.txt before running.
 set -euo pipefail
 
 AUVALYS_APK="${1:?path to Auvalys-5.0.0.apk}"

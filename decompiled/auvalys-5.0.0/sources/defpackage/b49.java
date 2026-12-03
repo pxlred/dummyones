@@ -1,0 +1,49 @@
+package defpackage;
+
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-991fac5d3ecb6e2347fc7e8e23260e613fa82f49bbaf130099b4d4dee654f346 */
+/* loaded from: classes.dex */
+public final class b49 implements x13 {
+    public final /* synthetic */ byte X;
+    public final /* synthetic */ Drawable Y;
+
+    public /* synthetic */ b49(Drawable drawable, byte b) {
+        this.X = b;
+        this.Y = drawable;
+    }
+
+    @Override // defpackage.x13
+    public final Object d(Object obj, Object obj2, Object obj3) {
+        byte b = this.X;
+        dj9 dj9Var = dj9.a;
+        Drawable drawable = this.Y;
+        switch (b) {
+            case 0:
+                long j = ((p81) obj).a;
+                lf1 lf1Var = (lf1) obj2;
+                int iIntValue = ((Number) obj3).intValue();
+                b33 b33Var = (b33) lf1Var;
+                if (!b33Var.S(iIntValue & 1, (iIntValue & 17) != 16)) {
+                    b33Var.V();
+                    break;
+                } else {
+                    s57.M0.j(drawable, b33Var, 48);
+                    break;
+                }
+            default:
+                long j2 = ((p81) obj).a;
+                lf1 lf1Var2 = (lf1) obj2;
+                int iIntValue2 = ((Number) obj3).intValue();
+                b33 b33Var2 = (b33) lf1Var2;
+                if (!b33Var2.S(iIntValue2 & 1, (iIntValue2 & 17) != 16)) {
+                    b33Var2.V();
+                    break;
+                } else {
+                    s57.M0.j(drawable, b33Var2, 48);
+                    break;
+                }
+        }
+        return dj9Var;
+    }
+}

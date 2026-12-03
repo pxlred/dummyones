@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="recap6_traits_BEE">
+        <item>Focused</item>
+        <item>Hard-working</item>
+        <item>Productive</item>
+    </array>
+    <array name="recap6_traits_BUTTERFLY">
+        <item>Curious</item>
+        <item>Free</item>
+        <item>Easily smitten</item>
+    </array>
+    <array name="recap6_traits_CAT">
+        <item>Easygoing</item>
+        <item>Independent</item>
+        <item>Mood-led</item>
+    </array>
+    <array name="recap6_traits_DEER">
+        <item>Gentle</item>
+        <item>Calm</item>
+        <item>Deeply feeling</item>
+    </array>
+    <array name="recap6_traits_DOLPHIN">
+        <item>Bright</item>
+        <item>Playful</item>
+        <item>Explorer</item>
+    </array>
+    <array name="recap6_traits_DRAGON">
+        <item>Strong</item>
+        <item>Persistent</item>
+        <item>Tireless</item>
+    </array>
+    <array name="recap6_traits_ELEPHANT">
+        <item>Loyal</item>
+        <item>Warm</item>
+        <item>Never forgets</item>
+    </array>
+    <array name="recap6_traits_GARUDA">
+        <item>Steadfast</item>
+        <item>Tough</item>
+        <item>Devoted</item>
+    </array>
+    <array name="recap6_traits_LION">
+        <item>Brave</item>
+        <item>Upbeat</item>
+        <item>Full of energy</item>
+    </array>
+    <array name="recap6_traits_OWL">
+        <item>Calm</item>
+        <item>Perceptive</item>
+        <item>Night owl</item>
+    </array>
+    <array name="recap6_traits_ROOSTER">
+        <item>Diligent</item>
+        <item>Cheerful</item>
+        <item>Early riser</item>
+    </array>
+    <array name="recap6_traits_TURTLE">
+        <item>Steady</item>
+        <item>Patient</item>
+        <item>Consistent</item>
+    </array>
+</resources>

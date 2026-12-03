@@ -1,0 +1,19 @@
+package defpackage;
+
+/* compiled from: r8-map-id-991fac5d3ecb6e2347fc7e8e23260e613fa82f49bbaf130099b4d4dee654f346 */
+/* loaded from: classes.dex */
+public final class gu8 implements ku8 {
+    public static final gu8 a = new gu8();
+
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof gu8);
+    }
+
+    public final int hashCode() {
+        return -611396916;
+    }
+
+    public final String toString() {
+        return "Invalid";
+    }
+}

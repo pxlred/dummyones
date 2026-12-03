@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="recap6_traits_BEE">
+        <item>Fokus</item>
+        <item>Rajin</item>
+        <item>Produktif</item>
+    </array>
+    <array name="recap6_traits_BUTTERFLY">
+        <item>Penasaran</item>
+        <item>Bebas</item>
+        <item>Mudah jatuh cinta</item>
+    </array>
+    <array name="recap6_traits_CAT">
+        <item>Santai</item>
+        <item>Mandiri</item>
+        <item>Ikut suasana hati</item>
+    </array>
+    <array name="recap6_traits_DEER">
+        <item>Lembut</item>
+        <item>Tenang</item>
+        <item>Penuh rasa</item>
+    </array>
+    <array name="recap6_traits_DOLPHIN">
+        <item>Cerdas</item>
+        <item>Ceria</item>
+        <item>Suka menjelajah</item>
+    </array>
+    <array name="recap6_traits_DRAGON">
+        <item>Kuat</item>
+        <item>Gigih</item>
+        <item>Tak kenal lelah</item>
+    </array>
+    <array name="recap6_traits_ELEPHANT">
+        <item>Setia</item>
+        <item>Hangat</item>
+        <item>Tak mudah lupa</item>
+    </array>
+    <array name="recap6_traits_GARUDA">
+        <item>Teguh</item>
+        <item>Tangguh</item>
+        <item>Berdedikasi</item>
+    </array>
+    <array name="recap6_traits_LION">
+        <item>Berani</item>
+        <item>Bersemangat</item>
+        <item>Penuh tenaga</item>
+    </array>
+    <array name="recap6_traits_OWL">
+        <item>Tenang</item>
+        <item>Peka</item>
+        <item>Betah malam</item>
+    </array>
+    <array name="recap6_traits_ROOSTER">
+        <item>Rajin</item>
+        <item>Ceria</item>
+        <item>Bangun pagi</item>
+    </array>
+    <array name="recap6_traits_TURTLE">
+        <item>Tekun</item>
+        <item>Sabar</item>
+        <item>Konsisten</item>
+    </array>
+</resources>
